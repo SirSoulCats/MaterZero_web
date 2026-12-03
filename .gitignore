@@ -1,0 +1,28 @@
+# Окружения и кеши
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.cache/
+*.pyc
+*.pyo
+
+# Секреты — никогда не коммитить
+**/session.key
+.env
+.env.*
+!.env.example
+
+# Рабочие данные Studio: передаются согласованным ZIP-backup, не Git
+# (см. docs/STATE_MANIFEST.md, раздел 5)
+/web/data/*.sqlite*
+/web/data/*.lock
+/web/media/
+
+# Архивы поставок и QA-копии
+*.zip
+
+# ОС / редакторы
+.DS_Store
+Thumbs.db
