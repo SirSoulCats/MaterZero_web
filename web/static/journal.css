@@ -1,0 +1,14 @@
+/* MWG forms/forms (responsive design, native controls) and accessibility/accessibility
+   (focus and semantic structure). No volatile features, polyfills or custom widgets. */
+.change-record{overflow-wrap:anywhere}
+.change-record>p,.change-record>.chips{margin-top:14px}
+.change-record .section-heading{flex-wrap:wrap}
+.change-record .badge{white-space:normal}
+.change-record h2 a:hover{color:var(--accent)}
+.journal-form fieldset{border:1px solid var(--line);border-radius:4px;margin:18px 0;padding:14px}
+.journal-form fieldset label{display:inline-flex;align-items:center;gap:8px;margin:8px 20px 8px 0}
+.journal-form input[type=radio]{width:18px;min-height:18px;margin:0;accent-color:var(--accent)}
+.journal-context{margin:18px 0;min-width:0}
+.journal-context>label{display:block;margin-top:12px}
+.journal-context textarea,.journal-context input,.journal-context select{max-width:100%}
+.version-history{overflow-wrap:anywhere}

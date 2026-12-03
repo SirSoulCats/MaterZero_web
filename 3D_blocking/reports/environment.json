@@ -1,0 +1,6 @@
+{
+  "OS": "Linux-6.1.189+-x86_64-with-glibc2.41",
+  "CPU_reported_by_environment": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "logical_CPUs_reported": 2,
+  "note": "Shared sandbox. CPU/GPU resources and browser scheduling are not a fixed target-PC configuration."
+}

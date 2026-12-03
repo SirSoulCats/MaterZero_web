@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Запись #{{ entry.id }} · Changelog{% endblock %}{% block crumb %}Changelog / #{{ entry.id }}{% endblock %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">APPEND-ONLY CHANGE RECORD</p><h1>Запись #{{ entry.id }}</h1><p class="muted">История не перезаписывается. Ошибка уточняется новой связанной записью.</p></div><a class="button" href="/changelog">Весь Changelog →</a></div>
+{% include '_change_record.html' %}
+{% if corrections %}<section class="panel lower"><h2>Уточнения к этой записи</h2><ul>{% for item in corrections %}<li><a href="{{ url_for('change_entry',id=item.id) }}">#{{ item.id }} · {{ item.summary }}</a></li>{% endfor %}</ul></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{
+  "operation": "Удаление неутверждённых обсуждений D01–D04 по требованию автора",
+  "gdd": "0.1.0",
+  "counts": {
+    "documents": 67,
+    "entities": 195,
+    "assets": 3,
+    "boards": 11
+  },
+  "removed": [
+    "raid-spec-01",
+    "raid-qa-01"
+  ],
+  "removed_routes_status": 404,
+  "original_document_sha256_verified": 67,
+  "entities_assets_links_boards_unchanged": true,
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "pytest_passed": 53,
+  "browser_views": [
+    [
+      390,
+      "/",
+      200
+    ],
+    [
+      390,
+      "/documents",
+      200
+    ],
+    [
+      390,
+      "/search?q=D01",
+      200
+    ],
+    [
+      390,
+      "/changelog",
+      200
+    ],
+    [
+      1440,
+      "/",
+      200
+    ],
+    [
+      1440,
+      "/documents",
+      200
+    ],
+    [
+      1440,
+      "/search?q=D01",
+      200
+    ],
+    [
+      1440,
+      "/changelog",
+      200
+    ]
+  ],
+  "javascript_errors": [],
+  "journal_entry": 12,
+  "note": "Содержание обсуждений не перенесено в другие публичные разделы. В журнале сохранены только факты публикации и удаления. Предыдущие backup являются историческими снимками."
+}

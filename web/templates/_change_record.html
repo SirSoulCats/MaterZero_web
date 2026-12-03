@@ -1,0 +1,18 @@
+{# MWG accessibility/accessibility#headings: native article/headings, stable link targets; no scripted accordion. #}
+<article class="panel lower change-record" id="change-{{ entry.id }}">
+  <div class="section-heading"><p class="eyebrow">[{{ entry.version }}] — <time datetime="{{ entry.occurred_on }}">{{ entry.occurred_on }}</time> · #{{ entry.id }}</p><span class="badge subtle">{{ entry.category }}</span></div>
+  <p class="muted small-text">{{ {'curated':'Отобранная сводка Changelog','operation':'Автоматическая операция аудита','retrospective':'Восстановленная история'}[entry.record_kind] }}</p>
+  <h2><a href="{{ url_for('change_entry',id=entry.id) }}">{{ entry.summary }}</a></h2>
+  <p>{{ entry.detail }}</p>
+  <p><strong>Область:</strong> {{ entry.scope }}<br><strong>Причина:</strong> {{ entry.reason }}<br><strong>Инициатор:</strong> {{ entry.initiator }}</p>
+  {% if entry.retrospective %}<p class="notice compact">Ретроспективная запись: дата события взята из прежнего журнала, а не восстановлена по догадке. Время переноса указано отдельно.</p>{% endif %}
+  {% if entry.needs_context %}<p class="badge amber">Требуется уточнение основания / инициатора</p>{% endif %}
+  {% if entry.discussion_ref %}<p><strong>Основание / обсуждение:</strong> {{ entry.discussion_ref }}</p>{% endif %}
+  <div class="chips">
+    {% if entry.discussion_url %}<a class="inline-link" href="{{ entry.discussion_url }}">Обсуждение →</a>{% elif entry.discussion_ref %}<span class="muted"><a href="{{ url_for('change_entry',id=entry.id) }}#change-{{ entry.id }}">Зарегистрированное основание</a> · ссылка на чат не предоставлена</span>{% endif %}
+    {% if entry.target_url %}<a class="inline-link" href="{{ entry.target_url }}">Материал →</a>{% endif %}
+    {% if entry.supersedes %}<a class="inline-link" href="{{ url_for('change_entry',id=entry.supersedes) }}">Уточняет запись #{{ entry.supersedes }} →</a>{% endif %}
+    <a class="text-button" href="{{ url_for('change_new',supersedes=entry.id) }}">Добавить уточнение</a>
+  </div>
+  <p class="muted small-text">Записано (UTC): {{ entry.recorded_at }}. Дата события и время записи учитываются раздельно.</p>
+</article>

@@ -1,0 +1,59 @@
+{
+  "operation": "remove-research-section",
+  "approval": "explicit author hotfix directive in current chat",
+  "session_date": "2026-12-01",
+  "tests": "35 passed in 5.12s",
+  "browser_read_only": [
+    {
+      "width": 1440,
+      "path": "/",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "path": "/documents",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "path": "/audit",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "path": "/locations",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "path": "/documents",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "path": "/audit",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "path": "/locations",
+      "status": 200
+    }
+  ],
+  "page_errors": [],
+  "removed_route_status": 404,
+  "gdd_version": "2.5",
+  "original_67_document_hashes": "unchanged",
+  "documents": 69,
+  "entities": 195,
+  "new_game_rules": false,
+  "new_editor": false,
+  "new_changelog_ui": false,
+  "cwv_measured": false,
+  "test_harness_note": "Initial read-only probe used ambiguous nav locator; corrected to inspect all navigation landmarks, no site fix needed."
+}

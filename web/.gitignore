@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+data/session.key
+data/*.lock
+data/*.sqlite*
+media/
+*.zip

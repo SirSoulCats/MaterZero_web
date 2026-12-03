@@ -1,0 +1,66 @@
+{
+  "checks": [
+    "WebGL2 initialized; 11 synthetic objects; independent static origin",
+    "Inspector → shared geometry; exact Undo and Redo",
+    "Real pointer drag: Z translation; one drag is one undo command",
+    "Real pointer drag: local dimension resize and exact undo",
+    "Real pointer drag: rotation ring and exact undo",
+    "2D actual-section picking and XY pointer movement update 3D data",
+    "3D depth-aware triangle picking matches clicked object",
+    "JSON native download + file import round trip; invalid input atomic; names escaped",
+    "Simulated WebGL context loss/restoration preserves exact JSON and revision",
+    "500-object / 6000-triangle scene rendered; 120 rAF samples recorded without altering data",
+    "390/768/1024/1440 layouts without overflow; tree retains keyboard focus",
+    "No-WebGL fallback: 2D, inspector and export remain available",
+    "Touch/mobile: explicit read-only, mutation controls disabled",
+    "No JavaScript console errors; all recorded requests are GET to the isolated origin"
+  ],
+  "javascript_errors": [],
+  "benchmarks": {
+    "demo": {
+      "objects": 11,
+      "visibleTriangles": 216,
+      "samples": 120,
+      "frameIntervalP95ms": 33.4,
+      "drawCPU_P95ms": 1.6,
+      "applyProbeCPU_P95ms": 3.1,
+      "inspectorApplyCPU_P95ms": 3.9,
+      "sceneUnchanged": true,
+      "webglAvailable": true,
+      "contextLost": false,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        583,
+        523
+      ],
+      "devicePixelRatio": 1,
+      "renderDPR": 1,
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "note": "Apply probe validates and uploads a temporary +0.1m transform, then restores renderer; it does not include tree/inspector DOM. rAF intervals and CPU submission time, NOT GPU completion timing. Software rendering and server hardware do not certify the user PC."
+    },
+    "stress_500": {
+      "objects": 500,
+      "visibleTriangles": 6000,
+      "samples": 120,
+      "frameIntervalP95ms": 316.7,
+      "drawCPU_P95ms": 1.6,
+      "applyProbeCPU_P95ms": 50.2,
+      "inspectorApplyCPU_P95ms": 89.3,
+      "sceneUnchanged": true,
+      "webglAvailable": true,
+      "contextLost": false,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        583,
+        523
+      ],
+      "devicePixelRatio": 1,
+      "renderDPR": 1,
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "note": "Apply probe validates and uploads a temporary +0.1m transform, then restores renderer; it does not include tree/inspector DOM. rAF intervals and CPU submission time, NOT GPU completion timing. Software rendering and server hardware do not certify the user PC."
+    }
+  },
+  "browser": "Chromium with SwiftShader software rendering",
+  "request_count": 7,
+  "all_requests_isolated_get": true
+}

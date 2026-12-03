@@ -1,0 +1,9 @@
+{
+  "compared_regular_files": 145,
+  "hash": "SHA-256",
+  "added": [],
+  "removed": [],
+  "changed": [],
+  "working_database_unchanged": true,
+  "runtime": "Standalone read-only HTTP server, separate origin/port; no working GDD API or database import."
+}

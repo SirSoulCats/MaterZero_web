@@ -1,0 +1,155 @@
+TAP version 13
+# Subtest: demo: 11 valid objects; exact JSON round trip
+ok 1 - demo: 11 valid objects; exact JSON round trip
+  ---
+  duration_ms: 2.868038
+  ...
+# Subtest: all demo geometry is finite and nondegenerate
+ok 2 - all demo geometry is finite and nondegenerate
+  ---
+  duration_ms: 4.978604
+  ...
+# Subtest: box analytical volume, also after XYZ rotation + translation
+ok 3 - box analytical volume, also after XYZ rotation + translation
+  ---
+  duration_ms: 0.27122
+  ...
+# Subtest: wall opening removes real volume, not paint overlay
+ok 4 - wall opening removes real volume, not paint overlay
+  ---
+  duration_ms: 0.799549
+  ...
+# Subtest: floor has a real shaft hole and exact volume
+ok 5 - floor has a real shaft hole and exact volume
+  ---
+  duration_ms: 1.223449
+  ...
+# Subtest: ramp analytical wedge volume
+ok 6 - ramp analytical wedge volume
+  ---
+  duration_ms: 0.319149
+  ...
+# Subtest: horizontal section uses transformed geometry
+ok 7 - horizontal section uses transformed geometry
+  ---
+  duration_ms: 0.525555
+  ...
+# Subtest: ray picking is depth ordered and respects a rotated object
+ok 8 - ray picking is depth ordered and respects a rotated object
+  ---
+  duration_ms: 0.239722
+  ...
+# Subtest: XYZ rotation is Z-up and preserves lengths
+ok 9 - XYZ rotation is Z-up and preserves lengths
+  ---
+  duration_ms: 0.234983
+  ...
+# Subtest: store undo/redo exact object and scene data
+ok 10 - store undo/redo exact object and scene data
+  ---
+  duration_ms: 1.680887
+  ...
+# Subtest: rejected operation is atomic
+ok 11 - rejected operation is atomic
+  ---
+  duration_ms: 0.64792
+  ...
+# Subtest: duplicate ids rejected
+ok 12 - duplicate ids rejected
+  ---
+  duration_ms: 0.255703
+  ...
+# Subtest: NaN/Infinity rejected
+ok 13 - NaN/Infinity rejected
+  ---
+  duration_ms: 0.372517
+  ...
+# Subtest: invalid opening and shaft dimensions rejected
+ok 14 - invalid opening and shaft dimensions rejected
+  ---
+  duration_ms: 0.370393
+  ...
+# Subtest: unsupported versions and giant scene rejected
+ok 15 - unsupported versions and giant scene rejected
+  ---
+  duration_ms: 9.765329
+  ...
+# Subtest: load 500 objects: 6000 triangles with valid bounds
+ok 16 - load 500 objects: 6000 triangles with valid bounds
+  ---
+  duration_ms: 36.463434
+  ...
+# Subtest: new edits clear redo; history bounded at 100
+ok 17 - new edits clear redo; history bounded at 100
+  ---
+  duration_ms: 28.821829
+  ...
+# Subtest: 100 deterministic XYZ rotations preserve opening/floor/wedge volumes
+ok 18 - 100 deterministic XYZ rotations preserve opening/floor/wedge volumes
+  ---
+  duration_ms: 37.745875
+  ...
+# Subtest: horizontal section is empty through the wall opening, not a fake line
+ok 19 - horizontal section is empty through the wall opening, not a fake line
+  ---
+  duration_ms: 0.450625
+  ...
+# Subtest: concave and reversed polygons triangulate with exact area
+ok 20 - concave and reversed polygons triangulate with exact area
+  ---
+  duration_ms: 1.783479
+  ...
+# Subtest: crossed/duplicate/degenerate polygons rejected
+ok 21 - crossed/duplicate/degenerate polygons rejected
+  ---
+  duration_ms: 0.183304
+  ...
+# Subtest: room geometry is floor + wall ring, not solid prism
+ok 22 - room geometry is floor + wall ring, not solid prism
+  ---
+  duration_ms: 6.262556
+  ...
+# Subtest: room ray from above hits floor, side ray hits inside wall
+ok 23 - room ray from above hits floor, side ray hits inside wall
+  ---
+  duration_ms: 1.083477
+  ...
+# Subtest: concave solid volume exact and reversible JSON
+ok 24 - concave solid volume exact and reversible JSON
+  ---
+  duration_ms: 1.161044
+  ...
+# Subtest: excessive wall thickness rejected atomically
+ok 25 - excessive wall thickness rejected atomically
+  ---
+  duration_ms: 0.660787
+  ...
+# Subtest: cylinder and sphere are finite closed volumes within discretization error
+ok 26 - cylinder and sphere are finite closed volumes within discretization error
+  ---
+  duration_ms: 7.92226
+  ...
+# Subtest: all seven marker types and link semantics validate; dangling links rejected
+ok 27 - all seven marker types and link semantics validate; dangling links rejected
+  ---
+  duration_ms: 3.001216
+  ...
+# Subtest: legacy v01 scenes migrate without changing object data
+ok 28 - legacy v01 scenes migrate without changing object data
+  ---
+  duration_ms: 0.522986
+  ...
+# Subtest: one atomic group operation undone and redone exactly
+ok 29 - one atomic group operation undone and redone exactly
+  ---
+  duration_ms: 1.379996
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 287.053682

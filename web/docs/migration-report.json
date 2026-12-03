@@ -1,0 +1,18 @@
+{
+  "documents": 67,
+  "entities": {
+    "anomaly": 6,
+    "artifact": 5,
+    "attachment": 20,
+    "character": 15,
+    "component": 14,
+    "enemy": 45,
+    "location": 11,
+    "medicine": 15,
+    "perk": 24,
+    "weapon": 40
+  },
+  "html_sections": 47,
+  "json_sections": 18,
+  "version": "2.5"
+}

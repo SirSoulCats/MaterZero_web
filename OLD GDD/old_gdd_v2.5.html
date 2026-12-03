@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATERZERO — GDD v2.5</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0B0C10;--bg2:#111218;--bg3:#181920;--bg4:#1f2028;
+--mz:#7B2D8E;--mz-g:#DA70D6;--red:#CC0000;--toxin:#39FF14;--elec:#00BFFF;
+--rust:#8B4513;--concrete:#5C5C5C;--blood:#8B0000;
+--txt:#E6E6E6;--txt2:#9a9ab0;--txt3:#55566a;--bdr:#252636;
+--f:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--mz);color:#fff}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:14px/1.65 var(--f)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--mz);border-radius:3px}
+.layout{display:flex;min-height:100vh}
+.side{width:220px;min-width:220px;background:var(--bg2);border-right:1px solid var(--bdr);padding:16px 0;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100}
+.side h1{font-size:1.1em;font-weight:900;letter-spacing:4px;padding:0 16px 12px;color:var(--txt);border-bottom:1px solid var(--bdr)}
+.side h1 b{color:var(--mz-g)}
+.side .ver{font:11px var(--fm);color:var(--txt3);padding:6px 16px;display:block}
+.side nav{margin-top:8px}
+.side nav a{display:block;padding:8px 16px;color:var(--txt2);text-decoration:none;font-size:.82em;font-weight:600;letter-spacing:.5px;text-transform:uppercase;border-left:3px solid transparent;transition:.15s;cursor:pointer}
+.side nav a:hover{color:var(--txt);background:var(--bg3)}
+.side nav a.on{color:var(--mz-g);border-left-color:var(--mz);background:var(--bg3)}
+.main{margin-left:220px;flex:1;padding:24px 28px 80px}
+.page{display:none}.page.on{display:block}
+.sec{margin-bottom:8px;border:1px solid var(--bdr);border-radius:8px;background:var(--bg2);overflow:hidden}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;cursor:pointer;user-select:none}
+.sh:hover{background:var(--bg3)}
+.sh h2{font-size:.92em;font-weight:700;display:flex;align-items:center;gap:8px}
+.sh h2 .n{color:var(--mz-g);font-family:var(--fm);font-size:.8em;min-width:24px}
+.sh .a{color:var(--txt3);transition:.2s}
+.sec.shut .a{transform:rotate(-90deg)}
+.sec.shut .sb{display:none}
+.sb{padding:2px 16px 18px}
+.mb{background:var(--bg3);border:1px solid var(--bdr);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:.8em;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.mb span{color:var(--txt2)}.mb strong{color:var(--mz-g)}
+h3{color:var(--mz-g);font-size:.88em;margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--bdr)}
+h3:first-child{margin-top:4px}
+h4{color:var(--rust);font-size:.84em;margin:12px 0 6px}
+p{margin-bottom:8px;font-size:.9em}
+ul,ol{padding-left:18px;margin-bottom:8px}li{margin-bottom:3px;font-size:.9em}
+li::marker{color:var(--mz-g)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.82em}
+th{background:var(--bg4);color:var(--mz-g);text-align:left;padding:7px 9px;font-weight:600;border-bottom:2px solid var(--mz);font-size:.85em;text-transform:uppercase;letter-spacing:.5px}
+td{padding:6px 9px;border-bottom:1px solid var(--bdr);vertical-align:top}
+tr:hover td{background:rgba(123,45,142,.03)}
+.co{padding:10px 12px;border-radius:6px;margin:10px 0;font-size:.84em}
+.co-g{background:rgba(57,255,20,.05);border:1px solid rgba(57,255,20,.2)}
+.co-w{background:rgba(204,0,0,.05);border:1px solid rgba(204,0,0,.2)}
+.co-m{background:rgba(123,45,142,.06);border:1px solid rgba(123,45,142,.25)}
+.co b{display:block;margin-bottom:2px;color:var(--txt)}
+.q{border-left:3px solid var(--mz);padding:8px 12px;margin:10px 0;background:rgba(123,45,142,.06);border-radius:0 6px 6px 0;font-style:italic;font-size:.88em}
+.q .sp{font-style:normal;font-weight:700;color:var(--mz-g);font-size:.82em;display:block;margin-bottom:2px}
+.tg{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.7em;font-weight:700;margin-right:3px}
+.tg-g{background:rgba(57,255,20,.12);color:var(--toxin)}
+.tg-r{background:rgba(204,0,0,.12);color:var(--red)}
+.tg-y{background:rgba(139,69,19,.15);color:var(--rust)}
+.tg-m{background:rgba(123,45,142,.15);color:var(--mz-g)}
+.tg-c{background:rgba(0,191,255,.12);color:var(--elec)}
+.old{color:var(--txt3);font-size:.82em;font-weight:400}
+.ec{background:var(--bg3);border:1px solid var(--bdr);border-radius:8px;padding:12px;margin:8px 0}
+.ec h4{color:var(--mz-g);margin:0 0 8px;font-size:.9em}
+.ec .tags{margin-bottom:6px}
+.empty-page{text-align:center;padding:80px 20px;color:var(--txt3)}
+.empty-page h2{color:var(--txt2);font-size:1.2em;margin-bottom:12px}
+.empty-page p{font-size:.9em;max-width:400px;margin:0 auto}
+.ftr{text-align:center;padding:24px;color:var(--txt3);font-size:.72em;border-top:1px solid var(--bdr);margin-left:220px}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0}
+.bar .lb{min-width:160px;font-size:.8em;color:var(--txt2)}
+.bar .bg{flex:1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.bar .fl{height:100%;border-radius:3px}
+.bar .nm{min-width:36px;text-align:right;font-family:var(--fm);font-size:.78em;font-weight:700}
+.tbar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:14px}
+.btn{border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.78em;font-weight:600;transition:.15s;font-family:var(--f)}
+.btn-p{background:var(--mz);color:#fff}.btn-p:hover{background:var(--mz-g)}
+.btn-o{background:var(--bg3);color:var(--txt2);border:1px solid var(--bdr)}.btn-o:hover{color:#fff;border-color:var(--mz)}
+@media(max-width:768px){.side{display:none}.main{margin-left:0}}
+@media print{.side,.tbar{display:none!important}.main{margin-left:0}.sec.shut .sb{display:block!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<div class="side">
+<h1>MATER<b>ZERO</b></h1>
+<span class="ver">GDD v2.5 | ~89%</span>
+<nav>
+<a class="on" onclick="go('ov',this)">📋 Обзор</a>
+<a onclick="go('gp',this)">⚙️ Геймплей</a>
+<a onclick="go('iz',this)">🌑 Изнанка</a>
+<a onclick="go('hub',this)">🏠 Хаб и Город</a>
+<a onclick="go('nar',this)">📖 Нарратив</a>
+<a onclick="go('en',this)">⚔️ Враги</a>
+<a onclick="go('bal',this)">🎯 Баланс</a>
+<a onclick="go('cat',this)">📦 Каталоги</a>
+<a onclick="go('loc',this)">🗺️ Локации</a>
+<a onclick="go('art',this)">🎨 Арты</a>
+<a onclick="go('tech',this)">🔧 Тех и VS</a>
+<a onclick="go('aud',this)">📊 Аудит</a>
+</nav>
+</div>
+
+<div class="main">
+
+<!-- ===== ОБЗОР ===== -->
+<div class="page on" id="ov">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button><button class="btn btn-p" onclick="dlAll()">⬇ Скачать .MD</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> Проект: паспорт</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>✅ Канон</strong></div><div><span>Готовность:</span> <strong>90%</strong></div><div><span>Обновлено:</span> <strong>v2.5</strong></div><div><span>Зависимости:</span> <strong>—</strong></div></div>
+<table>
+<tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Название</td><td><strong>MaterZero (MZ)</strong></td></tr>
+<tr><td>Жанр</td><td>PvE-only Tactical Co-op Horror Extraction</td></tr>
+<tr><td>Платформа</td><td>PC (Windows), Steam Deck</td></tr>
+<tr><td>Движок</td><td>Unity 6 / Godot 4.4 (MVP) → UE5 (Post-MVP)</td></tr>
+<tr><td>Сеттинг</td><td>Альтернативный СССР, 1962–1973 + нелинейное «после»</td></tr>
+<tr><td>Тон</td><td>Холодный брутализм, индустриальная безысходность, чёрный юмор</td></tr>
+<tr><td>Режим</td><td>Пролог: сингл. Кооп: после пролога через Мост Резонанса</td></tr>
+<tr><td>Игроков</td><td>2 (хост + гость) — MVP. 4 — Post-MVP</td></tr>
+<tr><td>Разработчик</td><td>Инди (1 человек + ИИ)</td></tr>
+</table>
+<h3>Pillars</h3>
+<table>
+<tr><th>#</th><th>Pillar</th><th>Суть</th></tr>
+<tr><td>1</td><td>Рейдовый коммит</td><td>Без эвакуации результат не фиксируется</td></tr>
+<tr><td>2</td><td>Информация стоит риска</td><td>Эхолокатор/рация = шум/Каскад</td></tr>
+<tr><td>3</td><td>Каскад</td><td>Системный перелом слоя → пост-изменения мира</td></tr>
+<tr><td>4</td><td>Оружие — ресурс</td><td>COND/DIRT/клины/чистка/ремонт</td></tr>
+<tr><td>5</td><td>Три экономики</td><td>Компоненты → база; Ж → город; DATA → ЗЕНИТ</td></tr>
+<tr><td>6</td><td>Изнанка</td><td>Эндгейм-слой (таймер + якоря + отторжение)</td></tr>
+<tr><td>7</td><td>Хроноякорь</td><td>Смерть = нарративная петля, не просто респаун</td></tr>
+</table>
+<h3>Референсы</h3>
+<table>
+<tr><th>Игра</th><th>Что берём</th></tr>
+<tr><td>Escape from Tarkov</td><td>Экстракшн-цикл, оружие как ресурс, инвентарь</td></tr>
+<tr><td>GTFO</td><td>Кооп-хоррор, стелс, атмосфера</td></tr>
+<tr><td>S.T.A.L.K.E.R.</td><td>Аномалии, артефакты, Зона</td></tr>
+<tr><td>Darkwood</td><td>Напряжение, звук</td></tr>
+<tr><td>Returnal</td><td>Петля смерти как нарратив</td></tr>
+</table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> Жёсткие правила канона</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>✅ Абсолют</strong></div><div><span>Изменять:</span> <strong>Запрещено</strong></div></div>
+<table>
+<tr><th>#</th><th>Правило</th></tr>
+<tr><td>1</td><td>Пролог = сингл. Кооп только через Мост Резонанса в Рубеже хоста.</td></tr>
+<tr><td>2</td><td>Сейвы только в Рубеже. На миссиях — никогда.</td></tr>
+<tr><td>3</td><td>Лут общий: кто первый взял, того и лут.</td></tr>
+<tr><td>4</td><td>Передача предметов = сброс на пол + подбор (Тарков). Никаких спец-механик.</td></tr>
+<tr><td>5</td><td>Рубеж гостя на паузе, пока гость у хоста.</td></tr>
+<tr><td>6</td><td>Каскад не создаёт софтлоков.</td></tr>
+<tr><td>7</td><td>АИДА молчит на рутину.</td></tr>
+<tr><td>8</td><td>Город открыт всегда. Без таймера. Оружие опущено.</td></tr>
+<tr><td>9</td><td>Истощение лута: ИЛИ 2 игровых дня, ИЛИ 2 цикла сна.</td></tr>
+<tr><td>10</td><td>АИДА Стадия 2 на весь Акт 1. Никакого «ты» до Акта 2.</td></tr>
+<tr><td>11</td><td>Миссия = один заход. Цель без эвакуации не засчитывается.</td></tr>
+<tr><td>12</td><td>Контракт выполняется один раз. После смерти — новый.</td></tr>
+</table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">03</span> Палитра и арт-дирекшн</h2><span class="a">▼</span></div><div class="sb">
+<table>
+<tr><th>Элемент</th><th>HEX</th><th>Применение</th></tr>
+<tr><td>База</td><td style="background:#0B0C10;color:#fff;padding:2px 8px">#0B0C10</td><td>Фон</td></tr>
+<tr><td>Бетон</td><td style="background:#5C5C5C;color:#fff;padding:2px 8px">#5C5C5C</td><td>Архитектура</td></tr>
+<tr><td>Ржавчина</td><td style="background:#8B4513;color:#fff;padding:2px 8px">#8B4513</td><td>Металл</td></tr>
+<tr><td>Грязь</td><td style="background:#3D2B1F;color:#fff;padding:2px 8px">#3D2B1F</td><td>Почва</td></tr>
+<tr><td>Мох</td><td style="background:#4A5D23;color:#fff;padding:2px 8px">#4A5D23</td><td>Биомы</td></tr>
+<tr><td>Кровь</td><td style="background:#8B0000;color:#fff;padding:2px 8px">#8B0000</td><td>Хоррор-акценты</td></tr>
+<tr><td>MZ основной</td><td style="background:#7B2D8E;color:#fff;padding:2px 8px">#7B2D8E</td><td>Аномалии, UI</td></tr>
+<tr><td>MZ свечение</td><td style="background:#DA70D6;color:#fff;padding:2px 8px">#DA70D6</td><td>Bloom, VFX</td></tr>
+<tr><td>Красный</td><td style="background:#CC0000;color:#fff;padding:2px 8px">#CC0000</td><td>Символика</td></tr>
+<tr><td>Токсин</td><td style="background:#39FF14;color:#000;padding:2px 8px">#39FF14</td><td>Химзоны</td></tr>
+<tr><td>Электричество</td><td style="background:#00BFFF;color:#000;padding:2px 8px">#00BFFF</td><td>Разряды</td></tr>
+<tr><td>UI текст</td><td style="background:#E6E6E6;color:#000;padding:2px 8px">#E6E6E6</td><td>HUD/меню</td></tr>
+</table>
+<h4>Жёсткие правила арт-дирекшна</h4>
+<ul>
+<li>Реализм в основе. Минимум «игровых» цветов</li>
+<li>Читаемость угроз формой/движением/контрастом</li>
+<li>Деталь через материалы (roughness/грязь), не декор</li>
+<li>Ужас без клоунады</li>
+</ul>
+<h4>Production Checklist</h4>
+<ul>
+<li><strong>Арт:</strong> 3 материала-героя (бетон/металл/органика), 1–2 сигнатуры, декали</li>
+<li><strong>Свет:</strong> 3 состояния (исследование/бой/каскад), туман как слой, пост-дозировано</li>
+<li><strong>VFX:</strong> Каскад-волна 1+2–3 слоя, лимит частиц, bloom-кап</li>
+<li><strong>Звук:</strong> Тишина как ресурс, аудио-подписи угроз, гул→перегруз→тишина</li>
+</ul>
+</div></div>
+</div>
+
+<!-- ===== ГЕЙМПЛЕЙ ===== -->
+<div class="page" id="gp">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> Core Loop</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>✅ Канон</strong></div><div><span>Готовность:</span> <strong>95%</strong></div><div><span>Обновлено:</span> <strong>v2.5</strong></div></div>
+<div class="q"><span class="sp">Цикл:</span>Рубеж → Подготовка → Мост (опц.) → Проходчик → Миссия → (Каскад?) → Эвакуация → Коммит → Рубеж → Город → Сон/2 дня → Снова</div>
+<h3>Темп</h3>
+<table><tr><th>Тип</th><th>Время</th></tr>
+<tr><td>Обычный рейд</td><td>25–40 мин</td></tr>
+<tr><td>Длинный спец-рейд</td><td>40–60 мин</td></tr>
+<tr><td>Проходчик</td><td>60–120 сек</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> Система смерти</h2><span class="a">▼</span></div><div class="sb">
+<table>
+<tr><th>Уровень</th><th>Механика</th><th>Когда</th></tr>
+<tr><td><strong>Хроноякорь</strong> <span class="tg tg-g">КАНОН</span></td><td>Смерть → мгновенный возврат в Рубеж. Лут потерян.</td><td>Всегда</td></tr>
+<tr><td><strong>Downed</strong> <span class="tg tg-m">КООП</span></td><td>HP=0 → bleedout 25с. Стаб. 4с → заморозка 20с. Ревив 6с → 25 HP + контузия 10с. Diminishing: 20с/10с/0.</td><td>Кооп</td></tr>
+<tr><td><strong>Реанкор</strong> <span class="tg tg-y">РЕДКИЙ</span></td><td>Возрождение на миссии. Сжигает 50% DATA чипа ОКО. 1 раз/рейд. Спавн 10–20м от Проходчика, «голый».</td><td>Перк/апгрейд</td></tr>
+</table>
+<h4>Смерть в коопе</h4>
+<table><tr><th>Ситуация</th><th>Результат</th></tr>
+<tr><td>Хост умирает</td><td>Возврат в свой Рубеж. Гость остаётся на миссии.</td></tr>
+<tr><td>Гость умирает</td><td>Возврат в Рубеж хоста. Хост остаётся.</td></tr>
+<tr><td>Оба погибли</td><td>Оба в Рубеже хоста. Вайп.</td></tr>
+<tr><td>Чип ОКО</td><td>Напарник забирает → при эвакуации умерший получает до 75% DATA</td></tr></table>
+<h4>Разрыв связи</h4>
+<table><tr><th>Ситуация</th><th>Результат</th></tr>
+<tr><td>Хост дисконнект (до коммита)</td><td>Контракт аннулирован. Стартовый лодаут возвращается. Расходники НЕ откатываются.</td></tr>
+<tr><td>Хост дисконнект (коммит)</td><td>Считается сохранённым.</td></tr>
+<tr><td>Гость дисконнект</td><td>Смерть на месте («Срыв синхронизации»). Тело остаётся.</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">03</span> Каскад</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Шкала</td><td>0–100. Удар на 100. Сброс до 30.</td></tr>
+<tr><td>T0 рост</td><td>+1.0/мин</td></tr>
+<tr><td>T1 рост</td><td>+1.4/мин</td></tr>
+<tr><td>T2 рост</td><td>+1.8/мин</td></tr>
+<tr><td>T3 рост</td><td>+2.2/мин</td></tr>
+<tr><td>Прометей (VS)</td><td>+2.5/мин</td></tr></table>
+<h4>Добавки</h4>
+<table><tr><th>Действие</th><th>+Риск</th></tr>
+<tr><td>Вскрытие аном. контейнера</td><td>+8</td></tr>
+<tr><td>Импульс эхолокатора</td><td>+2</td></tr>
+<tr><td>Запуск протокола Сшивки</td><td>+10</td></tr>
+<tr><td>Артефакт без контейнера</td><td>+0.8/мин</td></tr>
+<tr><td>Перегруз (>25 кг)</td><td>+5 за каждые 10 кг</td></tr></table>
+<h4>Телеграфы</h4>
+<table><tr><th>Порог</th><th>Эффект</th></tr>
+<tr><td>70+</td><td>Гул, частицы, предвестники</td></tr>
+<tr><td>85+</td><td>Сильные HUD-глитчи</td></tr>
+<tr><td>95+</td><td>Редкое предупреждение АИДЫ</td></tr></table>
+<h4>Пост-пакеты (2–3 за Каскад)</h4>
+<table><tr><th>Пакет</th><th>Эффект</th></tr>
+<tr><td>ANOM</td><td>Пересборка/усиление 1–2 аномалий</td></tr>
+<tr><td>ENEMY</td><td>Новый патруль / реактивное поведение</td></tr>
+<tr><td>LOOT</td><td>Послекаскадный контейнер</td></tr>
+<tr><td>TOPO (редко)</td><td>Мягкая смена проходов</td></tr></table>
+<div class="co co-w"><b>⚠️ Запрет софтлоков:</b> Изменения после Каскада НЕ отрезают путь к Проходчику, цели миссии, трупам игроков. Без альтернативы — запрещено.</div>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">04</span> ОКО / Эхолокатор / Шум</h2><span class="a">▼</span></div><div class="sb">
+<h3>ОКО (визор)</h3>
+<ul>
+<li>HUD = приборы визора, не «игровой оверлей». Моноширинные подписи.</li>
+<li><strong>Запрещены</strong> подсветки силуэтов и «рентген».</li>
+<li>Навигация: компас-полоса + планшет в руках (блокирует стрельбу). Мини-карты/радара нет.</li>
+</ul>
+<h3>Эхолокатор</h3>
+<table><tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Радиус</td><td>25–40 м</td></tr>
+<tr><td>Кулдаун</td><td>8 сек</td></tr>
+<tr><td>Подсветка</td><td>3–5 сек</td></tr>
+<tr><td>Цена</td><td>+2 CascadeRisk за импульс</td></tr></table>
+<table><tr><th>Объект</th><th>Визуал</th><th>Точность</th></tr>
+<tr><td>Геометрия</td><td>Wireframe 1–2с</td><td>Высокая</td></tr>
+<tr><td>Аномалии</td><td>Цветное свечение</td><td>Высокая</td></tr>
+<tr><td>Лут/контейнеры</td><td>Слабый контур</td><td>Средняя</td></tr>
+<tr><td>Враги в движении</td><td>«Облако активности»</td><td>Низкая</td></tr>
+<tr><td>Враги неподвижные</td><td>Не видны</td><td>—</td></tr></table>
+<h3>Шум</h3>
+<table><tr><th>Источник</th><th>Радиус</th><th>Каскад</th></tr>
+<tr><td>Бег/спринт</td><td>10–15 м</td><td>—</td></tr>
+<tr><td>Выстрелы (без глушителя)</td><td>30–50 м</td><td>—</td></tr>
+<tr><td>Выстрелы (с глушителем)</td><td>10–15 м</td><td>—</td></tr>
+<tr><td>Эхолокатор</td><td>15–20 м</td><td>+2</td></tr>
+<tr><td>Рация</td><td>5–10 м</td><td>—</td></tr>
+<tr><td>Приманочный пинг</td><td>В точке пинга</td><td>—</td></tr>
+<tr><td>Гранаты/взрывы</td><td>40–60 м</td><td>—</td></tr></table>
+<h3>Рация и приманочный пинг</h3>
+<ul>
+<li>Рация — предмет-слот. Глобальные команды + пинги. Помехи: подвалы, аномалии, Каскад.</li>
+<li>Приманочный пинг: только через рацию. Кд 120с. Шум в точке пинга. Агрит чувствительных монстров + людей.</li>
+</ul>
+<h3>Ping System 2.0</h3>
+<table><tr><th>Цель</th><th>Метка + колесо</th></tr>
+<tr><td>Враг</td><td>«Угроза» + (атака/ждём/обход)</td></tr>
+<tr><td>Лут</td><td>Маркер + (мне нужно/бери ты)</td></tr>
+<tr><td>Точка</td><td>Движение/тихо/опасно</td></tr>
+<tr><td>Союзник</td><td>Статус + (помоги/дай патроны)</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">05</span> Инвентарь и вес</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>Слой</th><th>Содержимое</th></tr>
+<tr><td>Карманы</td><td>2 слота. Мелочь.</td></tr>
+<tr><td>Разгрузка</td><td>4 слота. Магазины, медкиты.</td></tr>
+<tr><td>Рюкзак</td><td>Тетрис-сетка. Зависит от размера.</td></tr>
+<tr><td>Пояс</td><td>2 слота артефактов</td></tr>
+<tr><td>Оружие</td><td>2 слота + нож</td></tr></table>
+<h4>Рюкзаки</h4>
+<table><tr><th>Рюкзак</th><th>Сетка</th><th>Вес</th><th>Доступность</th></tr>
+<tr><td>Малый</td><td>2×3 = 6</td><td>1 кг</td><td>Старт</td></tr>
+<tr><td>Средний</td><td>3×4 = 12</td><td>2 кг</td><td>150 Ж</td></tr>
+<tr><td>Большой</td><td>4×5 = 20</td><td>3 кг</td><td>400 Ж</td></tr>
+<tr><td>Военный</td><td>5×6 = 30</td><td>4 кг</td><td>800 Ж, «Свой»</td></tr></table>
+<h4>Вес</h4>
+<table><tr><th>Порог</th><th>Эффект</th></tr>
+<tr><td>База 25 кг</td><td>Норма</td></tr>
+<tr><td>>25 кг</td><td>Скорость −30%, стамина −50%, +5 Каскад за 10 кг</td></tr>
+<tr><td>>35 кг</td><td>Скорость −60%, нельзя бежать</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">06</span> Лут и истощение</h2><span class="a">▼</span></div><div class="sb">
+<h3>Категории</h3>
+<table><tr><th>Категория</th><th>Примеры</th></tr>
+<tr><td>Components</td><td>SCR, MEC, ELE, CAB, CLO, POL, OPT, CHE, SOL, WAT, BIO, FIL, BAT, MZ</td></tr>
+<tr><td>Valuables</td><td>Документы, часы, ювелирка</td></tr>
+<tr><td>Med</td><td>Бинты, ИП-2, антидоты</td></tr>
+<tr><td>Ammo</td><td>Паки калибров</td></tr>
+<tr><td>ToolsKits</td><td>Отмычки, ремкомплекты</td></tr>
+<tr><td>Attachments</td><td>Модули оружия</td></tr>
+<tr><td>RareTech</td><td>Редкая электроника</td></tr>
+<tr><td>Plates</td><td>Керамика, сталь, титан</td></tr></table>
+<h3>Веса по тирам (LB)</h3>
+<table><tr><th>Категория</th><th>T1</th><th>T2</th><th>T3</th></tr>
+<tr><td>Components</td><td>55</td><td>50</td><td>45</td></tr>
+<tr><td>Valuables</td><td>20</td><td>20</td><td>20</td></tr>
+<tr><td>Med</td><td>8</td><td>7</td><td>6</td></tr>
+<tr><td>Ammo</td><td>8</td><td>7</td><td>6</td></tr>
+<tr><td>ToolsKits</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>Attachments</td><td>4</td><td>8</td><td>10</td></tr>
+<tr><td>RareTech</td><td>1</td><td>3</td><td>6</td></tr>
+<tr><td>Plates</td><td>0</td><td>1</td><td>3</td></tr></table>
+<h3>Жёсткое истощение («Аномальная память»)</h3>
+<ul>
+<li>Точка истощается после обыска</li>
+<li><strong>Каскад НЕ обновляет лут</strong> в обысканных точках</li>
+<li>Обновление: <strong>ИЛИ</strong> 2 игровых дня, <strong>ИЛИ</strong> 2 цикла сна</li>
+<li>Каскад может открыть НОВЫЕ точки</li>
+<li>Никаких реплик АИДЫ на пустые контейнеры</li>
+</ul>
+<table><tr><th>Тип точки</th><th>Таймер</th></tr>
+<tr><td>Обычная</td><td>2 цикла</td></tr>
+<tr><td>Ценная (сейф)</td><td>3 цикла</td></tr>
+<tr><td>Аномальная (MZ)</td><td>5 циклов</td></tr>
+<tr><td>Квестовая (Нейро-эхо)</td><td>Одноразовая</td></tr></table>
+<h3>Контейнеры</h3>
+<table><tr><th>Контейнер</th><th>Способ</th><th>Время</th><th>Риск</th></tr>
+<tr><td>Открытый ящик</td><td>Сразу</td><td>0с</td><td>—</td></tr>
+<tr><td>Запертый ящик</td><td>Слом</td><td>3с</td><td>Шум</td></tr>
+<tr><td>Шкаф с замком</td><td>Взлом</td><td>5с</td><td>—</td></tr>
+<tr><td>Сейф</td><td>Взлом/ключ</td><td>8с</td><td>—</td></tr>
+<tr><td>Военный контейнер</td><td>Ключ/взлом</td><td>10с</td><td>Шум</td></tr>
+<tr><td>Бочка</td><td>Выстрел/слом</td><td>2с</td><td>Шум</td></tr>
+<tr><td>Аномальный контейнер</td><td>Эхолокатор</td><td>5с</td><td>+8 Каскад</td></tr></table>
+<h3>Весовая таблица точки (пример: стол)</h3>
+<table><tr><th>Шанс</th><th>Результат</th></tr>
+<tr><td>40%</td><td>Пусто / мусор</td></tr>
+<tr><td>25%</td><td>Базовые компоненты</td></tr>
+<tr><td>15%</td><td>Медицина</td></tr>
+<tr><td>10%</td><td>Ценные компоненты</td></tr>
+<tr><td>5%</td><td>Лор / квестовое</td></tr>
+<tr><td>5%</td><td>Редкое</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">07</span> Weapon Mastery 2.0 + Оружие как ресурс</h2><span class="a">▼</span></div><div class="sb">
+<h3>Ось 1: Владение платформой (0–7)</h3>
+<p>По платформе (не экземпляру). Влияет на: ADS, стабильность, отдача, перезарядка, устранение клина. НЕ влияет на урон.</p>
+<h3>Ось 2: Знакомость слотов (0–3)</h3>
+<p>Слоты: Barrel / Optic / Magazine / Grip-Stock / Underbarrel / Special</p>
+<h3>Штраф адаптации</h3>
+<table><tr><th>Незнакомых</th><th>Владение</th><th>Штрафы</th></tr>
+<tr><td>0</td><td>= платформы</td><td>Нет</td></tr>
+<tr><td>1</td><td>−1</td><td>ADS −8%, отдача +10%, перезарядка +8%</td></tr>
+<tr><td>2</td><td>−2</td><td>ADS −16%, отдача +20%, перезарядка +16%</td></tr>
+<tr><td>3+</td><td>−3 (кап)</td><td>ADS −24%, отдача +30%, перезарядка +24%</td></tr></table>
+<h3>Оружие как ресурс</h3>
+<table><tr><th>Параметр</th><th>Описание</th></tr>
+<tr><td>COND (0..1)</td><td>Износ. Лечится ремонтом.</td></tr>
+<tr><td>DIRT (0..1)</td><td>Грязь. Лечится чисткой.</td></tr></table>
+<h4>Клины</h4>
+<table><tr><th>Тип</th><th>Время</th></tr>
+<tr><td>Осечка</td><td>0.8–1.2с</td></tr>
+<tr><td>Невыброс</td><td>1.5–2.2с</td></tr>
+<tr><td>Двойная подача</td><td>2.5–3.5с</td></tr></table>
+<p>Анти-серии: после клина 6с JamChance ×0.25</p>
+<h4>Чистка и ремонт</h4>
+<table><tr><th>Набор</th><th>Рецепт</th><th>Эффект</th></tr>
+<tr><td>Cleaning kit</td><td>SOL×2 + CLO×1</td><td>DIRT −0.60</td></tr>
+<tr><td>Field repair kit</td><td>SCR×3 + SOL×2 + POL×1</td><td>COND +0.15 (кап 0.70), DIRT −0.20</td></tr>
+<tr><td>Full repair</td><td>Рубеж/город</td><td>COND → 1.0, DIRT → 0.0</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">08</span> Броня и калибры</h2><span class="a">▼</span></div><div class="sb">
+<h3>Калибры и Pen</h3>
+<table><tr><th>Калибр</th><th>Pen</th><th>Крафт</th></tr>
+<tr><td>12g buck</td><td>0</td><td>✅</td></tr>
+<tr><td>9×18</td><td>1</td><td>✅</td></tr>
+<tr><td>5.45×39</td><td>2</td><td>✅</td></tr>
+<tr><td>7.62×39</td><td>2</td><td>✅</td></tr>
+<tr><td>7.62×25</td><td>2</td><td>❌</td></tr>
+<tr><td>12g slug</td><td>2</td><td>❌ (редкий дроп)</td></tr>
+<tr><td>7.62×54R</td><td>3</td><td>❌</td></tr>
+<tr><td>9×39</td><td>3</td><td>❌</td></tr>
+<tr><td>Револьверный</td><td>3</td><td>❌</td></tr>
+<tr><td>14.5</td><td>4</td><td>❌</td></tr>
+<tr><td>Энерго/МЗ</td><td>4</td><td>❌</td></tr></table>
+<h3>Формула (детерминизм)</h3>
+<div class="q">Δ = Pen − AC<br>BodyFrac: Δ&lt;0→0.20 | Δ=0→0.30 | Δ>0→0.40<br>PlateDamage = D × PlateMult × MaterialMod<br>BodyDamage = D × BodyFrac</div>
+<table><tr><th>Материал</th><th>PlateMult</th><th>Стойкость</th></tr>
+<tr><td>Керамика</td><td>1.0</td><td>2–3 попадания</td></tr>
+<tr><td>Сталь</td><td>0.8</td><td>4–5</td></tr>
+<tr><td>Титан</td><td>0.7</td><td>6–7</td></tr>
+<tr><td>MZ composite</td><td>0.5</td><td>Очень высокая</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">09</span> Здоровье и статусы</h2><span class="a">▼</span></div><div class="sb">
+<p>HP: 100 (4 сегмента по 25). Реген: только сегмент 1, вне боя (10с без урона, 0.75 HP/с до 75).</p>
+<h3>Status Bible</h3>
+<table><tr><th>Категория</th><th>Статусы</th><th>Макс</th><th>UI</th></tr>
+<tr><td>CAT_A: Травмы</td><td>Кровотечение, Перелом, Ожог, Обморожение</td><td>2</td><td>🔴</td></tr>
+<tr><td>CAT_B: Токсины</td><td>Отравление, Радиация, Токс-накопление</td><td>2</td><td>🟡</td></tr>
+<tr><td>CAT_C: Аномальные</td><td>Контаминация MZ, Искажение</td><td>1</td><td>🔴</td></tr>
+<tr><td>CAT_D: Невро</td><td>Псих-атака, Когнитивные помехи</td><td>1</td><td>🟡</td></tr>
+<tr><td>CAT_E: Боевые</td><td>Контузия</td><td>1</td><td>🟢</td></tr>
+<tr><td>CAT_F: Паразитология</td><td>Паразит</td><td>Бинарно</td><td>🔴</td></tr></table>
+<h3>Таблица лечения</h3>
+<table><tr><th>Статус</th><th>Эффект</th><th>Лечение</th><th>Длит.</th></tr>
+<tr><td>Кровотечение</td><td>−2 HP/5с</td><td>Бинт 3с, Кровостоп 1с</td><td>До лечения</td></tr>
+<tr><td>Перелом</td><td>−40% скорость</td><td>Шина 8с, Морфин (игнор 5м)</td><td>До лечения</td></tr>
+<tr><td>Ожог</td><td>−5 HP/3с</td><td>ИП-2, AA-7</td><td>15с</td></tr>
+<tr><td>Отравление</td><td>−3 HP/5с</td><td>Антидот 2с</td><td>60с</td></tr>
+<tr><td>Радиация</td><td>−1 HP/10с</td><td>Антирад 2с, Фильтрат</td><td>120с</td></tr>
+<tr><td>Контаминация MZ</td><td>−5 HP/10с + глитчи</td><td>Стабилизатор-М 3с</td><td>180с</td></tr>
+<tr><td>Искажение</td><td>−15% точность</td><td>Нуль-сыворотка, время</td><td>120с</td></tr>
+<tr><td>Псих-атака</td><td>Галлюцинации</td><td>Нейроблок 2с</td><td>60с</td></tr>
+<tr><td>Контузия</td><td>−20% точность</td><td>Время</td><td>10с</td></tr>
+<tr><td>Паразит</td><td>−5 HP/30с</td><td>Антипаразит 5с (−30 HP)</td><td>До лечения</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">10</span> Аномалии (6 типов)</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>ID</th><th>Название</th><th>Тип</th><th>Контрплей</th><th>Награда</th></tr>
+<tr><td>A1</td><td>Масс-сдвиг</td><td>Gravity</td><td>Край зоны, бросок предмета</td><td>SCR/MEC</td></tr>
+<tr><td>A2</td><td>Грозовой узел</td><td>Electric/EMP</td><td>Тайминг пульсов, обход</td><td>ELE/CAB/BAT</td></tr>
+<tr><td>A3</td><td>Реагентный туман</td><td>Toxic</td><td>Противогаз + фильтры</td><td>CHE/SOL/WAT</td></tr>
+<tr><td>A4</td><td>Хроно-затор</td><td>Temporal</td><td>Короткие заходы, по одному</td><td>OPT/документы</td></tr>
+<tr><td>A5</td><td>Эхо-контуринг</td><td>Audio deception</td><td>Эхолокатор, визуальная проверка</td><td>Лор-тайники</td></tr>
+<tr><td>A6</td><td>Сшивка топологии</td><td>Interactive</td><td>Протокол 1 / Протокол 2</td><td>DATA/маршрут</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">11</span> Сшивки топологии</h2><span class="a">▼</span></div><div class="sb">
+<p>Архитектурный узел «несовпадения слоёв». Трещина в стене/полу с пурпурным свечением. Рядом всегда физическая дверь/люк. 1–2 на миссию.</p>
+<h3>Протокол 1: Телеметрия (Harvest)</h3>
+<table><tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Время</td><td>5 сек</td></tr>
+<tr><td>Награда</td><td>DATA + шанс артефакта (выше после Каскада)</td></tr>
+<tr><td>Цена</td><td>+10 CascadeRisk, помехи 20–40с</td></tr>
+<tr><td>Риск</td><td>«Страж выхода» (T2+)</td></tr></table>
+<h3>Протокол 2: Маршрут (Route)</h3>
+<table><tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Время</td><td>3 сек</td></tr>
+<tr><td>Окно</td><td>2–3 минуты</td></tr>
+<tr><td>Одноразовый</td><td>Схлопывается после выхода последнего</td></tr>
+<tr><td>Таймер</td><td>Заморожен пока внутри есть игроки</td></tr>
+<tr><td>Лимит</td><td>1 раз на миссию</td></tr>
+<tr><td>Результат</td><td>50/50 Rescue / Greed</td></tr></table>
+</div></div>
+</div>
+
+<!-- ===== ИЗНАНКА ===== -->
+<div class="page" id="iz">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> Изнанка: базовая механика</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>✅ Канон</strong></div><div><span>Готовность:</span> <strong>90%</strong></div><div><span>Обновлено:</span> <strong>v2.5</strong></div></div>
+<table><tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Рассудок</td><td>0–100</td></tr>
+<tr><td>Распад без фильтра</td><td>~10/мин (окно 10–12 мин)</td></tr>
+<tr><td>Распад с фильтром</td><td>~5/мин (окно 20–24 мин)</td></tr>
+<tr><td>Отторжение на 0</td><td>Выброс в Реальность (10–20м от Проходчика). НЕ эвакуация.</td></tr>
+<tr><td>Штрафы</td><td>Лут без якоря распадается. Искажение 120с. Слабость 90с.</td></tr></table>
+<h4>Якорные контейнеры</h4>
+<ul>
+<li>Многоразовый кейс: 3×3</li>
+<li>Одноразовые пакеты: 2×2</li>
+<li>Без якоря лут распадается при выходе/отторжении</li>
+</ul>
+<h4>Доступ через ЗЕНИТ</h4>
+<table><tr><th>Уровень</th><th>Доступ</th><th>Стоимость</th></tr>
+<tr><td>Навигатор L1 (T6)</td><td>Контрактные разрывы CT6</td><td>1 SZ + entry fee (Ж)</td></tr>
+<tr><td>Навигатор L2 (T7)</td><td>Дикие разрывы</td><td>2 SZ</td></tr></table>
+<p>Гейтинг командный: достаточно 1 Навигатора в отряде.</p>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> 20+ миров: типы и Резонансный Пеленгатор</h2><span class="a">▼</span></div><div class="sb">
+<h3>Типы миров</h3>
+<table><tr><th>Тип</th><th>Описание</th><th>Шанс</th><th>Рассудок</th></tr>
+<tr><td><strong>A: Мирные</strong></td><td>Странные, безопасные. Ресурсы, отдых.</td><td>20%</td><td>×0.5</td></tr>
+<tr><td><strong>B: Пустые (лиминальные)</strong></td><td>Давящая пустота. Ощущение наблюдения. Нет врагов.</td><td>30%</td><td>×1.0</td></tr>
+<tr><td><strong>C: Ужас</strong></td><td>Монстры. Высокий риск/награда.</td><td>50%</td><td>×1.5</td></tr></table>
+<h3>Резонансный Пеленгатор</h3>
+<ul>
+<li>Открывается после первого посещения Изнанки</li>
+<li>Позволяет вернуться в УЖЕ ОТКРЫТЫЙ мир</li>
+<li>Неоткрытые миры — только через рандомные разрывы</li>
+</ul>
+<h3>Сектор Нуль (редкий мир, &lt;5%)</h3>
+<ul>
+<li>Чёрно-белый мир, высокая контрастность</li>
+<li>Летающие столбы, вода, странные платформы</li>
+<li>Полная тишина, эхо шагов</li>
+<li>Цель: паркур/головоломка на поиск выхода</li>
+<li>Награда: Осколок оружия Изнанки (MZ-футуризм)</li>
+<li>Стражи: Столп, Отражение, Хранитель</li>
+</ul>
+<h3>Примеры миров</h3>
+<table><tr><th>Тип</th><th>Миры</th></tr>
+<tr><td>A (Мирные)</td><td>Сад, Библиотека, Озеро</td></tr>
+<tr><td>B (Лиминальные)</td><td>Коридор (бесконечный), Комната (стул смотрит), Лестница (всегда вверх)</td></tr>
+<tr><td>C (Ужас)</td><td>Улей (органика), Геометрия (невозможная), Тень (без света)</td></tr></table>
+<h3>Враги Изнанки</h3>
+<table><tr><th>Враг</th><th>Тип</th><th>Роль</th></tr>
+<tr><td>Привратник <span class="old">(старое: Страж Разрыва)</span></td><td>C</td><td>Гейткипер, охраняет вход/выход</td></tr>
+<tr><td>Петля <span class="old">(старое: Эхо)</span></td><td>C</td><td>Копия игрока из другой петли</td></tr>
+<tr><td>Глотка <span class="old">(старое: Пожиратель)</span></td><td>C</td><td>Поглощает лут и трупы, растёт</td></tr>
+<tr><td>Ткач</td><td>C</td><td>Создаёт нити реальности, замедляет</td></tr>
+<tr><td>Разрыв <span class="old">(старое: Разлом)</span></td><td>C</td><td>Разрывает пространство, мини-каскады</td></tr>
+<tr><td>Столп <span class="old">(старое: Столп-Страж)</span></td><td>Сектор Нуль</td><td>Атакует если игрок смотрит</td></tr>
+<tr><td>Отражение</td><td>Сектор Нуль</td><td>Зеркальная копия игрока</td></tr>
+<tr><td>Хранитель <span class="old">(старое: Хранитель Осколка)</span></td><td>Сектор Нуль</td><td>Финальный страж, босс</td></tr></table>
+<h3>Средовые угрозы (Тип B)</h3>
+<table><tr><th>Угроза</th><th>Мир</th><th>Механика</th></tr>
+<tr><td>Шаги</td><td>Коридор</td><td>Слышны за спиной. Оборачиваешься — никого. Рассудок ×1.5</td></tr>
+<tr><td>Взгляд</td><td>Комната</td><td>Стоять >10с → рассудок ×2</td></tr>
+<tr><td>Шёпот</td><td>Лестница</td><td>Прислушаться → рассудок падает</td></tr></table>
+</div></div>
+</div>
+
+<!-- ===== ХАБ И ГОРОД ===== -->
+<div class="page" id="hub">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> Рубеж (бункер)</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>✅ Канон</strong></div><div><span>Готовность:</span> <strong>100%</strong></div><div><span>Обновлено:</span> <strong>v2.5</strong></div></div>
+<h3>План по уровням</h3>
+<table><tr><th>Уровень</th><th>Зоны</th></tr>
+<tr><td><strong>0 (основной)</strong></td><td>Командный центр (ТУР), Шлюз к Проходчику, Оружейная, Мастерская, Жилой блок (Стена Трофеев), Мост Резонанса</td></tr>
+<tr><td><strong>−1 (технический)</strong></td><td>Генераторная (PWR), Очистка воды/воздуха, Топливный склад, Тех-туннели, VR Полигон</td></tr>
+<tr><td><strong>−2 (глубинный, Акт 2)</strong></td><td>Лаборатория, Хранилище артефактов, Камера стазиса, [ЗАСЕКРЕЧЕНО]</td></tr></table>
+<h3>Станции (MVP)</h3>
+<table><tr><th>Станция</th><th>Функция</th></tr>
+<tr><td>Weapons Bench</td><td>Ремонт/чистка/моды оружия</td></tr>
+<tr><td>Tech Bench</td><td>Патроны, инструменты, утилити, контейнеры Изнанки</td></tr>
+<tr><td>Med Block</td><td>Базовая медицина (без AA-7), лечение</td></tr>
+<tr><td>Radio Post</td><td>Контракты, связь с Городом</td></tr>
+<tr><td>Lab</td><td>Позже: исследования/артефакты/MZ-крафт</td></tr></table>
+<h3>ТУР (Терминал Учёта и Распределения)</h3>
+<ul>
+<li>Буферная зона: 10 слотов</li>
+<li>Игрок скидывает всё → «Распределить» → автосортировка</li>
+<li>Улучшение: 3 Стали + 3 Стекла + 3 Дерева → +10 слотов ВСЕМ категориям</li>
+<li>Категории: Оружие/Модули, Медицина, Компоненты, Ценности/Лор</li>
+</ul>
+<h3>VR Полигон (4 режима)</h3>
+<table><tr><th>Режим</th><th>Описание</th></tr>
+<tr><td>Полигон</td><td>Всё изученное оружие, бесконечные патроны</td></tr>
+<tr><td>Конструктор</td><td>Сборка билда, тест отдачи, Чертежи (10 слотов)</td></tr>
+<tr><td>Сборка в реальность</td><td>Если билд нравится + ресурсы → мгновенная сборка</td></tr>
+<tr><td>PvP Спарринг</td><td>1v1 или 2v2. Нелетальный урон.</td></tr></table>
+<p>Открывается после миссии 1.3.</p>
+<h3>Энергия</h3>
+<ul>
+<li>PWR — мощность базы. Станции потребляют. Недостаток замедляет.</li>
+<li>WU — Work Units. +1 за 10 мин игры, +2 за эвакуацию.</li>
+<li>Апгрейды = визуальная награда (свет, отсеки, доступы)</li>
+</ul>
+<h3>Нейро-эхо</h3>
+<p>Проекции прошлого через ЗЕНИТ. Игрок находит мерцание → зажимает кнопку → голограмма → физический предмет. АИДА молчит. Одноразовые.</p>
+<h3>Мотивация игрока (3 слоя)</h3>
+<table><tr><th>Слой</th><th>Мотивация</th><th>Механика</th></tr>
+<tr><td>Нарратив</td><td>Хочу узнать правду</td><td>Нейро-эхо, фрагменты данных</td></tr>
+<tr><td>Системная</td><td>Мир меняется</td><td>Каскад, динамические события</td></tr>
+<tr><td>Экономическая</td><td>Рубеж требует ресурсов</td><td>Топливо, компоненты, апгрейды</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> Проходчик</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Длительность</td><td>60–120 сек (макс 180)</td></tr>
+<tr><td>Функция</td><td>Транзит, эвакуация, якорь миссии</td></tr></table>
+<h4>Anti-annoy правила</h4>
+<ul>
+<li>Кап: 1 событие по пути + 1 при эвакуации</li>
+<li>Cooldown: если было в 2 последних миссиях — шанс 0</li>
+<li>60% событий имеют выбор (обход/плата/риск)</li>
+<li>Никогда 2 одинаковых подряд</li>
+</ul>
+<h4>Реанкор / Insurance Kit</h4>
+<ul>
+<li>Реанкор: апгрейд Проходчика + чип ОКО + 25 DATA. 1 раз/рейд. Сгорает 50% DATA. Спавн 10–20м, «голый».</li>
+<li>Insurance Kit: заполняется до рейда, заперт после старта. Пистолет/нож + 1–2 пачки + 1–2 бинта. Без плит/артов/гранат.</li>
+</ul>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">03</span> Город</h2><span class="a">▼</span></div><div class="sb">
+<p>Поселение на окраине Прометея. Открыт всегда. Без таймера. Оружие опущено.</p>
+<h3>6 зон</h3>
+<table><tr><th>Зона</th><th>Функция</th><th>Ночью</th></tr>
+<tr><td>КПП «Вход»</td><td>Михалыч. Пулемёт.</td><td>✅</td></tr>
+<tr><td>Рынок «Базар»</td><td>Хабар, Док, Скупщик, Контрабандист, Коллекционер</td><td>❌</td></tr>
+<tr><td>Бар «Котельная»</td><td>Слухи, лор. Борис.</td><td>✅</td></tr>
+<tr><td>Мастерская «Верстак»</td><td>Ремонт. Гриша.</td><td>❌</td></tr>
+<tr><td>Жилой квартал «Коробка»</td><td>Квартира игрока. Алиса.</td><td>✅</td></tr>
+<tr><td>Штаб «Комендатура»</td><td>Контракты. Зиновьев, Павел.</td><td>❌</td></tr></table>
+<h3>Цикл дня/ночи (~38 мин)</h3>
+<table><tr><th>Фаза</th><th>Длит.</th><th>Что</th></tr>
+<tr><td>День</td><td>20 мин</td><td>Всё открыто</td></tr>
+<tr><td>Закат</td><td>3 мин</td><td>Жители расходятся</td></tr>
+<tr><td>Ночь</td><td>12 мин</td><td>Генераторы. Бар + Скупщик открыты. Борис пьян.</td></tr>
+<tr><td>Рассвет</td><td>3 мин</td><td>Город просыпается</td></tr></table>
+<h3>Обновление торговцев</h3>
+<p>Триггер: успешная эвакуация из рейда. Ротация 1–3 предмета. Контрабандист: каждый 3-й рейд. AA-7: 1/цикл.</p>
+<h3>Торговцы</h3>
+<table><tr><th>Торговец</th><th>Специализация</th><th>Особенность</th></tr>
+<tr><td>Хабар</td><td>Оружие, патроны</td><td>По репутации</td></tr>
+<tr><td>Док</td><td>Медицина</td><td>AA-7 только здесь</td></tr>
+<tr><td>Скупщик</td><td>Покупка лута</td><td>Ночью ×0.8</td></tr>
+<tr><td>Контрабандист</td><td>Редкости</td><td>Каждый 3-й рейд</td></tr>
+<tr><td>Елена</td><td>Медпункт (услуга)</td><td>Бесплатно на «Свой»+</td></tr>
+<tr><td>Коллекционер</td><td>Артефакты</td><td>Ж или компоненты + репутация</td></tr></table>
+<h3>Репутация</h3>
+<table><tr><th>Уровень</th><th>Условие</th><th>Открывает</th></tr>
+<tr><td>Новичок</td><td>По умолчанию</td><td>Скупщик ×0.4, Т1</td></tr>
+<tr><td>Свой</td><td>10 контрактов + 500 Ж</td><td>×0.55, Т2, Елена бесплатно, Квартира</td></tr>
+<tr><td>Легенда</td><td>30 контрактов + 2000 Ж + квест Акта 2</td><td>×0.7, Т3, секретная концовка</td></tr></table>
+<h3>Засада Осколков</h3>
+<table><tr><th>Условие</th><th>Шанс</th></tr>
+<tr><td>После успешного рейда</td><td>25%</td></tr>
+<tr><td>После Каскада</td><td>40%</td></tr>
+<tr><td>После смерти</td><td>35%</td></tr>
+<tr><td>Обычное</td><td>10%</td></tr></table>
+<p>2–3 днём, 3–4 ночью. Бой / стелс (канава) / турели / пулемёт. Никогда дважды подряд. Помощь пулемётом: +1 репутация.</p>
+<h3>Квартира</h3>
+<p>Верхний этаж высотки. Панорамное окно на Прометей и пурпурное зарево.</p>
+<table><tr><th>Элемент</th><th>Функция</th></tr>
+<tr><td>Окно</td><td>Вид на Зону. АИДА молчит.</td></tr>
+<tr><td>Радио</td><td>Хриплая советская эстрада, треск</td></tr>
+<tr><td>Стол</td><td>4 слота для предметов</td></tr>
+<tr><td>Стеллаж</td><td>6 слотов. Кубки, награды.</td></tr>
+<tr><td>Гитара</td><td>Интерактив. Кооп: второй слушает.</td></tr>
+<tr><td>Бутылка</td><td>Местный алкоголь. Экран плывёт.</td></tr>
+<tr><td>Стойка оружия</td><td>3 ствола, визуально</td></tr>
+<tr><td>Манекен брони</td><td>Комплект брони, визуально</td></tr>
+<tr><td>Спальня</td><td>Кровать. НЕ сейв.</td></tr></table>
+<h3>Мусорщики</h3>
+<div class="q">FinalChance = BaseChance × (0.8 ^ N), N = каскады после смерти</div>
+<table><tr><th>N</th><th>Шанс</th></tr>
+<tr><td>0</td><td>30%</td></tr><tr><td>1</td><td>24%</td></tr><tr><td>2</td><td>19%</td></tr><tr><td>3+</td><td>15%</td></tr></table>
+<p>Условие: следующий успешный рейд. Где: Скупщик. Цена: 10%. Не квестовые/артефакты/оружие выше Т2.</p>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">04</span> Кооп-дизайн</h2><span class="a">▼</span></div><div class="sb">
+<h3>Предварительные условия</h3>
+<ul><li>Оба прошли пролог соло</li><li>Оба имеют свой Рубеж</li><li>Мост открыт (после пролога + 1–2 заданий в бункере)</li></ul>
+<h3>Гость в Рубеже хоста</h3>
+<table><tr><th>Элемент</th><th>Доступ</th></tr>
+<tr><td>Свой инвентарь</td><td>✅ Полный</td></tr>
+<tr><td>Свой ЗЕНИТ</td><td>✅ Полный</td></tr>
+<tr><td>Верстак хоста</td><td>⚠️ Ремонт да. Крафт из своих компонентов.</td></tr>
+<tr><td>Склад хоста</td><td>❌ Нет</td></tr>
+<tr><td>Койка хоста</td><td>❌ Нет</td></tr></table>
+<h3>Правила</h3>
+<ul>
+<li>Лут общий: кто первый взял</li>
+<li>Сброс/подбор: инвентарь → пол → подбор. Везде. Мгновенно.</li>
+<li>Квестовые предметы: при выходе гостя падают на пол</li>
+<li>Рубеж гостя: пауза (топливо не тратится)</li>
+<li>Деактивация: только в Рубеже, хост или гость</li>
+<li>Гость может остаться на несколько рейдов</li>
+</ul>
+</div></div>
+</div>
+
+<!-- ===== НАРРАТИВ ===== -->
+<div class="page" id="nar">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> Хронология и персонажи</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>Год</th><th>Событие</th></tr>
+<tr><td>1962</td><td>Открытие MaterZero</td></tr>
+<tr><td>1965–68</td><td>Строительство «Заря-7»</td></tr>
+<tr><td>1971</td><td>«Стазис», «Последняя надежда». Вживление ЗЕНИТ.</td></tr>
+<tr><td>1973</td><td><strong>КАТАСТРОФА</strong>. Зона Разлома.</td></tr>
+<tr><td>????</td><td>Нелинейное «после»</td></tr>
+<tr><td>????</td><td>Пробуждение Субъекта Дельта</td></tr></table>
+<h3>Персонажи</h3>
+<table><tr><th>Персонаж</th><th>Роль</th></tr>
+<tr><td>Субъект Дельта</td><td>Игрок. Носитель Хроноякоря. Помнит смерти.</td></tr>
+<tr><td>АИДА</td><td>ИИ-компаньон. 5-стадийная дуга.</td></tr>
+<tr><td>Зиновьев</td><td>Лидер «Рассвета», инженер</td></tr>
+<tr><td>Елена</td><td>Медик, знает больше, чем говорит</td></tr>
+<tr><td>Павел</td><td>Сын Зиновьева, горячий</td></tr>
+<tr><td>Борис</td><td>Охотник, знает Зону, пьёт</td></tr>
+<tr><td>Алиса</td><td>Одиночка, бывший учёный</td></tr>
+<tr><td>Семён Власов</td><td>Архитектор. Жертва, не злодей.</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> АИДА: эволюция и правила</h2><span class="a">▼</span></div><div class="sb">
+<h3>Эволюция (замедленная)</h3>
+<table><tr><th>Этап</th><th>Стадия</th><th>Где</th><th>Тон</th><th>Обращение</th></tr>
+<tr><td>Пролог</td><td>1. Протокол</td><td>Пролог</td><td>Цинизм 60%</td><td>«Субъект Дельта»</td></tr>
+<tr><td>Акт 1</td><td>2. Наблюдение</td><td>Весь Акт 1</td><td>Сарказм 40%</td><td>«оператор»</td></tr>
+<tr><td>Акт 2</td><td>3. Оценка</td><td>Весь Акт 2</td><td>Сарказм 20%</td><td>«ты» (редко)</td></tr>
+<tr><td>Акт 3 начало</td><td>4. Сомнение</td><td>3.1–3.2</td><td>Тревога</td><td>«ты»</td></tr>
+<tr><td>Финал</td><td>5. Разрешение</td><td>3.3–3.4</td><td>По концовке</td><td>«друг»</td></tr></table>
+<h3>Молчит / Говорит</h3>
+<table><tr><th>Молчит</th><th>Говорит</th></tr>
+<tr><td>Сброс/подбор лута, пустые контейнеры, крафт, стрельба, сон, медкиты, двери, Нейро-эхо</td><td>Мост, гость, смерть, Каскад, фракции, лор, боссы, боеприпасы (4 порога)</td></tr></table>
+<h3>Предупреждение о патронах</h3>
+<table><tr><th>Порог</th><th>Реплика</th></tr>
+<tr><td>≤3 магазина</td><td>«Три магазина. Это не запас. Это оптимизм.»</td></tr>
+<tr><td>Последний</td><td>«Последний магазин. Рекомендую не промахиваться.»</td></tr>
+<tr><td>0 магазинов</td><td>«Магазины пусты. В стволе ещё есть. Это молитва.»</td></tr>
+<tr><td>Ноль</td><td>«Патроны закончились. Вы держите очень дорогую дубину.»</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">03</span> Пролог: «Точка Восход»</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Время</td><td>20–25 мин</td></tr>
+<tr><td>Режим</td><td><strong>Сингл. Без коопа.</strong></td></tr>
+<tr><td>Сейвы</td><td>Нет (автосейв после Рубежа)</td></tr>
+<tr><td>Смерти</td><td>1 скриптовая</td></tr>
+<tr><td>Реплики АИДЫ</td><td>60</td></tr></table>
+<h3>Структура</h3>
+<table><tr><th>Блок</th><th>Время</th><th>Содержание</th></tr>
+<tr><td>Катсцена 0</td><td>0:00–1:30</td><td>Мир в огне. Выбор М/Ж.</td></tr>
+<tr><td>A: Пробуждение</td><td>1:30–4:30</td><td>Фонарь, ПМ-72, стрельба</td></tr>
+<tr><td>B: Комплекс Восход</td><td>4:30–11:30</td><td>Стелс, Хроноякорь, смерть от Капканщика, возрождение</td></tr>
+<tr><td>C: Путь Пепла</td><td>11:30–21:30</td><td>6 зон</td></tr>
+<tr><td>D: Оборона Рубежа</td><td>21:30–26:30</td><td>Турели, АК-МЗ, генератор</td></tr>
+<tr><td>E: Ядро Рубежа</td><td>26:30–29:30</td><td>Обучение, автосейв</td></tr></table>
+<h3>Путь Пепла (6 зон)</h3>
+<table><tr><th>Зона</th><th>Обучение</th></tr>
+<tr><td>C1 Заводская проходная</td><td>Подбор, лор, противогаз</td></tr>
+<tr><td>C2 Котельная</td><td>Стелс, шум</td></tr>
+<tr><td>C3 Обзорная</td><td>Панорама, Каскад на горизонте</td></tr>
+<tr><td>C4 Перекрёсток</td><td>Выбор маршрута</td></tr>
+<tr><td>C5 Мёртвая опушка</td><td>Первая аномалия (Масс-сдвиг)</td></tr>
+<tr><td>C6 Последние метры</td><td>Перестрелка/стелс у Рубежа</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">04</span> Акт 1: «Рубеж» (13 миссий)</h2><span class="a">▼</span></div><div class="sb">
+<p><strong>АИДА:</strong> Стадия 2 весь Акт. Обращение «оператор». Никакого «ты».</p>
+<table><tr><th>#</th><th>Название</th><th>Локация</th><th>Тип</th><th>Босс</th><th>Время</th></tr>
+<tr><td>1.1</td><td>Первый сигнал</td><td>Прометей</td><td>CT1</td><td>Нет</td><td>25м</td></tr>
+<tr><td>1.2</td><td>Голоса в эфире</td><td>Прометей</td><td>CT3</td><td>Нет</td><td>30м</td></tr>
+<tr><td>1.3</td><td>Зачистка</td><td>Прометей</td><td>CT2</td><td><strong>Динамический</strong></td><td>35м</td></tr>
+<tr><td>1.4</td><td>Сигнал</td><td>Химзавод</td><td>CT4</td><td>Нет</td><td>40м</td></tr>
+<tr><td>1.5</td><td>Тихий охотник</td><td>Мёртвый лес</td><td>CT2</td><td><strong>Сыщик</strong></td><td>35м</td></tr>
+<tr><td>1.6</td><td>Аномальный узел</td><td>Прометей</td><td>CT3</td><td><strong>Динамический</strong></td><td>30м</td></tr>
+<tr><td>1.7</td><td>Караван</td><td>Химзавод</td><td>CT1</td><td>Вожак</td><td>35м</td></tr>
+<tr><td>1.8</td><td>Лаборатория</td><td>Прометей</td><td>CT3</td><td><strong>Динамический</strong></td><td>40м</td></tr>
+<tr><td>1.9</td><td>Разрыв</td><td>Мёртвый лес</td><td>CT6</td><td>Таймер</td><td>45м</td></tr>
+<tr><td>1.10</td><td>Осада</td><td>Химзавод</td><td>CT2</td><td>Командир (реванш)</td><td>45м</td></tr>
+<tr><td>1.11</td><td>Эхо</td><td>Прометей</td><td>CT3</td><td>Нет</td><td>30м</td></tr>
+<tr><td>1.12</td><td>Голос Нуля</td><td>Мёртвый лес</td><td>CT4</td><td><strong>Проводник</strong></td><td>40м</td></tr>
+<tr><td>1.13</td><td>Финал Акта 1</td><td>Прометей</td><td>CT2</td><td>Командир (финал)</td><td>50м</td></tr></table>
+<h3>Динамические боссы</h3>
+<table><tr><th>Каскад</th><th>Босс</th><th>Тип боя</th></tr>
+<tr><td>&lt;50%</td><td>Командир Дозора</td><td>Тактический, отряд + босс</td></tr>
+<tr><td>50–70%</td><td>Бывший учёный</td><td>Аномалии, ловушки</td></tr>
+<tr><td>>70%</td><td>Аберрация</td><td>Хоррор, одиночный враг</td></tr></table>
+<h3>Фрагменты данных</h3>
+<table><tr><th>Миссия</th><th>Фрагмент</th><th>Откровение</th></tr>
+<tr><td>1.1</td><td>«Проект Дельта: субъект стабилен»</td><td>«Меня создали.»</td></tr>
+<tr><td>1.3</td><td>«Вживление ЗЕНИТ: секретно»</td><td>«Мне вживили чип.»</td></tr>
+<tr><td>1.5</td><td>«Они не люди. Они — оружие.»</td><td>«Монстры были людьми.»</td></tr>
+<tr><td>1.7</td><td>«Настя, прости меня»</td><td>«У Власова была семья.»</td></tr>
+<tr><td>1.9</td><td>Воспоминание катастрофы</td><td>«Я видел взрыв.»</td></tr>
+<tr><td>1.11</td><td>«Хроноякорь: петля сознания»</td><td>«Я в петле.»</td></tr>
+<tr><td>1.13</td><td>«Архитектор — это...»</td><td>«Архитектор = Власов.»</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">05</span> Акт 2 и Акт 3</h2><span class="a">▼</span></div><div class="sb">
+<h3>Акт 2: «Глубь» — 🟡 В разработке</h3>
+<p>Изнанка глубже, тайна Хроноякоря, АИДА Стадия 3.</p>
+<h3>Акт 3: «Заря-7» — 🟡 В разработке</h3>
+<table><tr><th>Миссия</th><th>Название</th><th>Тип</th><th>Время</th></tr>
+<tr><td>3.1</td><td>Корни</td><td>Проникновение, стелс</td><td>35–45м</td></tr>
+<tr><td>3.2</td><td>Ядро</td><td>Экшн, платформинг</td><td>25–35м</td></tr>
+<tr><td>3.3</td><td>Архитектор</td><td>Босс-файт (2 фазы)</td><td>15–20м</td></tr>
+<tr><td>3.4</td><td>Выбор</td><td>Нарративный финал</td><td>10–15м</td></tr></table>
+<h3>Концовки</h3>
+<table><tr><th>Концовка</th><th>Суть</th><th>АИДА</th></tr>
+<tr><td><strong>А. Стабилизация</strong></td><td>Отключить Власова. Покой.</td><td>«Я чувствую тишину. Это хорошо.»</td></tr>
+<tr><td><strong>Б. Интеграция</strong></td><td>Стать вторым Архитектором.</td><td>«Я всё ещё слышу вас. Оба.»</td></tr>
+<tr><td><strong>В. Разрыв</strong> (секрет)</td><td>Уничтожить Хроноякорь. Одна жизнь.</td><td>«Я не хочу умирать. Но хочу, чтобы вы жили.»</td></tr></table>
+</div></div>
+</div>
+
+<!-- ===== ВРАГИ ===== -->
+<div class="page" id="en">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> Ростер врагов (45)</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>🟡 Частично</strong></div><div><span>Готовность:</span> <strong>47%</strong></div><div><span>Обновлено:</span> <strong>v2.5</strong></div></div>
+<p>Формат имён: <strong>Новое (старое: Старое)</strong>. Научные коды видны в лор-документах.</p>
+<table><tr><th>Фракция</th><th>Враги</th><th>Карточки</th><th>Статус</th></tr>
+<tr><td><strong>Дозор</strong> <span class="old">(старое: Караул)</span></td><td>Дозорный-Стрелок, Дозорный-Наводчик, Дозорный-Штурмовик</td><td>3/3</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td><strong>Осколки</strong></td><td>Осколок, Вожак, Поджигатель</td><td>3/3</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td><strong>Вольные</strong> <span class="old">(старое: Контракторы)</span></td><td>Вольный-Оперативник, Вольный-Наводчик «Ястреб»</td><td>2/2</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td><strong>Голос Нуля</strong></td><td>Глашатай <span class="old">(Культист)</span>, Проводник <span class="old">(Аколит)</span>, Одержимый <span class="old">(Берсерк)</span></td><td>0/3</td><td><span class="tg tg-y">🟡 Волна 3</span></td></tr>
+<tr><td><strong>Заражённые</strong></td><td>Шатун, Крикун, Глухарь, Сыщик, Таран, Утроба, Капканщик, Рой, Матка, Мрак, Серп</td><td>8/11</td><td><span class="tg tg-g">✅ Частично</span></td></tr>
+<tr><td><strong>Средовые</strong></td><td>Зарост <span class="old">(Биомасса)</span></td><td>1/1</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td><strong>Автоматоны</strong></td><td>Постовой-Л <span class="old">(Страж-А)</span>, Постовой-С <span class="old">(Страж-М)</span>, Постовой-Т <span class="old">(Страж-У)</span></td><td>3/3</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td><strong>Аберрации</strong></td><td>Пробой <span class="old">(Искра)</span>, Излом <span class="old">(Геометрия)</span>, Наблюдатель <span class="old">(Взор)</span>, Гул <span class="old">(Резонатор)</span>, Сдвиг <span class="old">(Фазовый)</span></td><td>0/5</td><td><span class="tg tg-y">🟡 Волна 3</span></td></tr>
+<tr><td><strong>Боссы</strong></td><td>Колосс <span class="old">(Бехемот)</span>, Часовой <span class="old">(Часовщик)</span>, Архитектор</td><td>1/3</td><td><span class="tg tg-y">🟡</span></td></tr>
+<tr><td><strong>Реальность</strong></td><td colspan="2">34 врага, 21 с карточками</td><td><strong>62%</strong></td></tr>
+<tr><td><strong>Изнанка</strong></td><td colspan="2">11 угроз, 0 с карточками</td><td><span class="tg tg-y">🟡 Волна 4</span></td></tr>
+<tr><td><strong>ИТОГО</strong></td><td colspan="2">45, 21 с карточками</td><td><strong>47%</strong></td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> Дозор (3/3)</h2><span class="a">▼</span></div><div class="sb">
+<div class="ec"><h4>Дозорный-Стрелок <span class="old">(старое: Караул-Стрелок)</span></h4>
+<div class="tags"><span class="tg tg-m">GOAP</span><span class="tg tg-g">HP: 90</span><span class="tg tg-g">Урон: 25</span><span class="tg tg-g">Броня: AC1-2</span></div>
+<p>Базовая огневая единица. Держит укрытия, короткие очереди, проверка шума.</p>
+<p><strong>Контрплей:</strong> ломать LOS, фланг, дым/свет, подавление РПК</p>
+<p><strong>Лут:</strong> патроны массовых калибров, SCR/MEC/ELE, Uncommon модуль, керамическая плита (редко)</p></div>
+<div class="ec"><h4>Дозорный-Наводчик <span class="old">(старое: Караул-Снайпер)</span></h4>
+<div class="tags"><span class="tg tg-m">GOAP</span><span class="tg tg-g">HP: 80</span><span class="tg tg-g">Урон: 80</span><span class="tg tg-g">Броня: нет</span></div>
+<p>«Карает ошибки» на открытом пространстве. Статичный, держит угол.</p>
+<p><strong>Контрплей:</strong> ломать LOS, рывки, обход через сервис/сшивку, подавление, дым</p>
+<p><strong>Лут:</strong> 7.62×54R пак (редко), оптика 4× (редко), документы</p></div>
+<div class="ec"><h4>Дозорный-Штурмовик <span class="old">(старое: Караул-Бричер)</span></h4>
+<div class="tags"><span class="tg tg-m">GOAP</span><span class="tg tg-g">HP: 110</span><span class="tg tg-g">Урон: 30</span><span class="tg tg-g">Броня: AC2</span></div>
+<p>Реактивный ускоритель темпа. Рывок, гранаты. Реактивное подкрепление в CT4.</p>
+<p><strong>Контрплей:</strong> дистанция, ловушки/узкие прострелы, фокус-огонь, slug/бронебойные</p>
+<p><strong>Лут:</strong> гранаты, плита AC2, редкий модуль</p></div>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">03</span> Осколки (3/3)</h2><span class="a">▼</span></div><div class="sb">
+<div class="ec"><h4>Осколок <span class="old">(старое: Осколок-Рядовой)</span></h4>
+<div class="tags"><span class="tg tg-m">FSM хаотичный</span><span class="tg tg-g">HP: 60</span><span class="tg tg-g">Урон: 20</span><span class="tg tg-g">Броня: нет/AC0</span></div>
+<p>Базовый мародёр. Спавн группами 3–5. Плохие укрытия, неточные очереди. Паника при ранении (10%). Дезорганизация при смерти Вожака.</p>
+<p><strong>Контрплей:</strong> дробовик, фокус-огонь, стелс, граната, убить Вожака первым</p>
+<p><strong>Лут:</strong> патроны 9×18/7.62×25 (50%), SCR×1–2, трофейное оружие (15%), ценности (10%)</p>
+<p><strong>Локации:</strong> Прометей, Химзавод, Мёртвый лес. 4–6 групп/карту.</p></div>
+<div class="ec"><h4>Вожак <span class="old">(старое: Осколок-Вожак)</span></h4>
+<div class="tags"><span class="tg tg-m">FSM + координация</span><span class="tg tg-g">HP: 120</span><span class="tg tg-g">Урон: 30</span><span class="tg tg-g">Броня: AC1</span></div>
+<p>Координирует группу. Кричит приказы, гранаты если игрок за укрытием >5с. <strong>При смерти: группа «Паника» (точность −50%) на 15с.</strong></p>
+<p><strong>Контрплей:</strong> убить первым, фокус-огонь, снайпер, фланг</p>
+<p><strong>Лут:</strong> патроны 7.62×39 (60%), граната×1, MEC/ELE (30%), ценности (25%)</p>
+<p><strong>Миссия 1.7:</strong> 1 Вожак + 8–10 Осколков + груз.</p></div>
+<div class="ec"><h4>Поджигатель <span class="old">(старое: Осколок-Поджигатель)</span></h4>
+<div class="tags"><span class="tg tg-m">FSM агрессивный</span><span class="tg tg-g">HP: 100</span><span class="tg tg-g">Урон: 15/с</span><span class="tg tg-g">Броня: AC2 огнеупорная</span></div>
+<p>Огнемёт (конус 8м) + 2 Молотова. Иммунитет к огню. Поджигает укрытия. <strong>При смерти: взрыв бака (AoE 5м, 30 урона).</strong></p>
+<p><strong>Контрплей:</strong> дистанция >10м, снайпер, не стоять в укрытиях, взрывчатка, фланг</p>
+<p><strong>Лут:</strong> FUEL×1 (гарант), CHE×2–3 (60%), Молотов×1 (40%)</p>
+<p><strong>Локации:</strong> Химзавод, Прометей. 1–2/карту.</p></div>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">04</span> Вольные (2/2)</h2><span class="a">▼</span></div><div class="sb">
+<div class="ec"><h4>Вольный-Оперативник <span class="old">(старое: Контрактор-Оперативник)</span></h4>
+<div class="tags"><span class="tg tg-m">GOAP полный</span><span class="tg tg-g">HP: 120</span><span class="tg tg-g">Урон: 30</span><span class="tg tg-g">Броня: AC2</span></div>
+<p>Профессиональный наёмник. Подавление, фланг с двух сторон, координация Вольных, отступление при HP&lt;40% + подкрепление, дымовые/осколочные гранаты, добивание downed (6с).</p>
+<p><strong>Контрплей:</strong> снять лидера, фланг, дым, снайпер, EMP (5с)</p>
+<p><strong>Лут:</strong> патроны 5.45×39/9×39 (70%), редкие модули (30%), плита AC2 (25%)</p>
+<p><strong>Гейтинг:</strong> после миссии 1.5. 0–1/карту.</p></div>
+<div class="ec"><h4>Вольный-Наводчик «Ястреб» <span class="old">(старое: Контрактор-Снайпер «Ястреб»)</span></h4>
+<div class="tags"><span class="tg tg-m">GOAP мобильный</span><span class="tg tg-g">HP: 90</span><span class="tg tg-g">Урон: 90</span><span class="tg tg-g">Броня: AC1</span></div>
+<p>Мобильный снайпер. 1 точный выстрел → немедленно меняет позицию (спринт 6 м/с). Растяжки (30%). Контр-снайпинг (приоритет игрокам со снайперкой). Дым при смене.</p>
+<p><strong>Отличие от Дозорного-Наводчика:</strong> мобильный vs статичный, 6 vs 3 м/с, агрессивный, ловушки.</p>
+<p><strong>Контрплей:</strong> контр-снайпинг, обход через сшивку/тоннели, дым, приманка, не стоять на месте</p>
+<p><strong>Лут:</strong> патроны 7.62×54R/9×39 (50%), оптика ×8 (20%), редкие модули (25%)</p>
+<p><strong>Гейтинг:</strong> после миссии 1.5. 0–1/карту.</p></div>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">05</span> Заражённые (8/11)</h2><span class="a">▼</span></div><div class="sb">
+<div class="ec"><h4>Шатун <span class="old">(старое: Бродяга)</span></h4>
+<div class="tags"><span class="tg tg-m">FSM</span><span class="tg tg-g">HP: 70</span><span class="tg tg-g">Урон: 15</span></div>
+<p>«Мясо давления». Патруль → слышит шум → идёт → ближний бой. Контрплей: дистанция, дробовик, нож со спины. Лут: минимальный, иногда BIO.</p></div>
+<div class="ec"><h4>Крикун <span class="old">(старое: Вопящий)</span></h4>
+<div class="tags"><span class="tg tg-m">FSM</span><span class="tg tg-g">HP: 55</span><span class="tg tg-g">Урон: 10 + крик</span></div>
+<p>Alarm/support. Крик: телеграф 0.8–1.2с, радиус 30–50м, притягивает монстров. Контрплей: снять первым, стелс. Темп: 1 удар/1.5с + 1 крик/8с.</p></div>
+<div class="ec"><h4>Глухарь <span class="old">(старое: Слепец)</span></h4>
+<div class="tags"><span class="tg tg-m">BT</span><span class="tg tg-g">HP: 95</span><span class="tg tg-g">Урон: 20</span></div>
+<p>Noise-hunter. SightRange: почти нет. Приоритет шума: приманка → эхолокатор → выстрелы. Контрплей: приманка (кд 120с), дисциплина эхолокатора.</p></div>
+<div class="ec"><h4>Сыщик <span class="old">(старое: Ловчий)</span></h4>
+<div class="tags"><span class="tg tg-m">GOAP-lite</span><span class="tg tg-g">HP: 140</span><span class="tg tg-g">Урон: 35</span></div>
+<p>Главный хоррор-хищник. Изоляция отставшего, смена позиции, уход в тень. Контрплей: формация, свет, прострелы узких, ловушки, фокус-огонь. Лут: трофей для Стены Славы.</p></div>
+<div class="ec"><h4>Мрак <span class="old">(старое: Тень)</span></h4>
+<div class="tags"><span class="tg tg-m">FSM + шум</span><span class="tg tg-g">HP: 80</span><span class="tg tg-g">Урон: 25</span></div>
+<p>Стелс-хищник. В темноте полностью невидим. Фонарь — силуэт. Внешний свет — видим чётко. Эхолокатор — «облако». Атака из невидимости → отбегает. 2–4/карту, ночью чаще.</p></div>
+<div class="ec"><h4>Серп <span class="old">(старое: Жнец)</span> — парный охотник</h4>
+<div class="tags"><span class="tg tg-m">GOAP-lite</span><span class="tg tg-g">HP: 100 каждый</span><span class="tg tg-g">Урон: 30</span></div>
+<p>Всегда парой. Приманка (лоб) + Убийца (со спины). <strong>Регенерация пары:</strong> через 5 мин убитый восстанавливается. Контрплей: убить обоих быстро. 2–3 пары/карту.</p></div>
+<div class="ec"><h4>Матка</h4>
+<div class="tags"><span class="tg tg-m">FSM</span><span class="tg tg-g">HP: 250</span><span class="tg tg-g">Урон: 15</span></div>
+<p>Спавнит Рой: 2–3 каждые 10с, макс 8. При смерти весь Рой умирает. 2–3/карту. Локации: Химзавод, Мёртвый лес, Прометей.</p></div>
+<div class="ec"><h4>Рой <span class="old">(старое: Улей)</span></h4>
+<div class="tags"><span class="tg tg-m">FSM рой</span><span class="tg tg-g">HP: 30</span><span class="tg tg-g">Урон: 10</span></div>
+<p>3–4 атакуют одновременно. При смерти взрывается (5 урона AoE, 2м). Контрплей: убить Матку первой, AoE.</p></div>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">06</span> Средовые + Автоматоны (4/4)</h2><span class="a">▼</span></div><div class="sb">
+<div class="ec"><h4>Зарост <span class="old">(старое: Биомасса)</span></h4>
+<div class="tags"><span class="tg tg-m">FSM простой</span><span class="tg tg-g">HP: 300</span><span class="tg tg-g">Урон: 20 + отбрасывание</span></div>
+<p>Блокиратор. Регенерация +10 HP/мин. Контрплей: огонь (×2, реген откл. 2 мин), взрывчатка, обход. 3–5/карту. Локации: Химзавод, Прометей, Мёртвый лес.</p></div>
+<div class="ec"><h4>Постовой-Л <span class="old">(старое: Страж-А)</span> — лёгкий</h4>
+<div class="tags"><span class="tg tg-m">FSM</span><span class="tg tg-g">HP: 80</span><span class="tg tg-g">Урон: 15</span><span class="tg tg-g">Броня: AC1</span></div>
+<p>Быстрый (6 м/с). Спавн группами 2–3. Контрплей: дробовик, фокус-огонь, EMP. 4–6 групп/карту.</p></div>
+<div class="ec"><h4>Постовой-С <span class="old">(старое: Страж-М)</span> — средний</h4>
+<div class="tags"><span class="tg tg-m">FSM</span><span class="tg tg-g">HP: 250</span><span class="tg tg-g">Урон: 35</span><span class="tg tg-g">Броня: AC3</span></div>
+<p>Пулемёт 7.62×54R. Перегрев после 15с на 5с. Контрплей: бронебойные, фланг (спина ×1.5), перегрев (×2), EMP. 3–4/карту.</p></div>
+<div class="ec"><h4>Постовой-Т <span class="old">(старое: Страж-У)</span> — тяжёлый</h4>
+<div class="tags"><span class="tg tg-m">FSM + GOAP</span><span class="tg tg-g">HP: 750</span><span class="tg tg-g">Броня: AC4</span></div>
+<p>Пулемёт 40, огнемёт 15/с, ракеты 150 AoE. При HP&lt;30% отступает + вызывает 2 Постовых-Л. Перегрев 8с после 20с огня. Контрплей: командная работа, фланг, EMP (15с), ПТРД/РПГ. 0–1/карту (мини-босс).</p></div>
+</div></div>
+</div>
+
+<!-- ===== БАЛАНС ===== -->
+<div class="page" id="bal">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> TTK / TTD</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>✅ Канон</strong></div><div><span>Готовность:</span> <strong>95%</strong></div><div><span>Обновлено:</span> <strong>v2.5</strong></div></div>
+<h3>Оружие VS</h3>
+<table><tr><th>Оружие</th><th>Урон</th><th>Темп</th><th>Маг</th><th>Дальность</th></tr>
+<tr><td>NR-40 (нож)</td><td>50 (спина 100)</td><td>1 удар/0.8с</td><td>—</td><td>Ближний</td></tr>
+<tr><td>PM-72</td><td>25</td><td>1/0.3с</td><td>8</td><td>10–30м</td></tr>
+<tr><td>AK-MZ</td><td>35</td><td>600/мин</td><td>30</td><td>20–80м</td></tr>
+<tr><td>MR-133</td><td>120/60</td><td>1/1.2с</td><td>6</td><td>5–20м</td></tr>
+<tr><td>SKS-MZ</td><td>45</td><td>1/0.5с</td><td>10</td><td>30–100м</td></tr></table>
+<h3>TTK по врагам</h3>
+<table><tr><th>Враг</th><th>HP</th><th>Нож</th><th>ПМ-72</th><th>АК-МЗ</th><th>МР-133</th><th>СКС</th></tr>
+<tr><td>Шатун</td><td>70</td><td>1.6с</td><td>0.9с</td><td>0.2с</td><td>1.2с</td><td>1.0с</td></tr>
+<tr><td>Крикун</td><td>55</td><td>1.6с</td><td>0.9с</td><td>0.2с</td><td>1.2с</td><td>1.0с</td></tr>
+<tr><td>Глухарь</td><td>95</td><td>1.6с</td><td>1.2с</td><td>0.3с</td><td>1.2–2.4с</td><td>1.5с</td></tr>
+<tr><td>Дозорный-Стрелок</td><td>90</td><td>1.6с</td><td>1.2с</td><td>0.3с</td><td>1.2с</td><td>1.0с</td></tr>
+<tr><td>Дозорный-Наводчик</td><td>80</td><td>1.6с</td><td>1.2с</td><td>0.3с</td><td>1.2с</td><td>1.0с</td></tr></table>
+<h3>TTD (игрок 100 HP)</h3>
+<table><tr><th>Враг</th><th>Урон</th><th>Попаданий</th><th>Время</th></tr>
+<tr><td>Шатун</td><td>15</td><td>7</td><td>8.4с</td></tr>
+<tr><td>Глухарь</td><td>20</td><td>5</td><td>5с</td></tr>
+<tr><td>Дозорный-Стрелок</td><td>25</td><td>4</td><td>1.3с</td></tr>
+<tr><td>Дозорный-Наводчик</td><td>80</td><td>2</td><td>6с</td></tr>
+<tr><td>Осколок</td><td>20</td><td>5</td><td>2.5с</td></tr>
+<tr><td>Вожак</td><td>30</td><td>4</td><td>2с</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> Экономика 10 рейдов</h2><span class="a">▼</span></div><div class="sb">
+<h3>Доход за рейд</h3>
+<table><tr><th>Источник</th><th>Ж</th><th>Вес</th></tr>
+<tr><td>Полки, пол, бочки</td><td>20–40</td><td>3–5 кг</td></tr>
+<tr><td>Шкафы, ящики</td><td>30–50</td><td>3–5 кг</td></tr>
+<tr><td>Сейф</td><td>40–60</td><td>0.5–1 кг</td></tr>
+<tr><td>Военный контейнер</td><td>50–100</td><td>1–2 кг</td></tr>
+<tr><td>Враги</td><td>10–20</td><td>1–2 кг</td></tr>
+<tr><td><strong>Без контракта</strong></td><td><strong>150–270</strong></td><td><strong>8–15 кг</strong></td></tr>
+<tr><td>Контракт</td><td>+100</td><td>—</td></tr>
+<tr><td><strong>С контрактом</strong></td><td><strong>250–370</strong></td><td></td></tr></table>
+<h3>Чистый доход</h3>
+<table><tr><th>Сценарий</th><th>Доход</th><th>Расход</th><th>Чистый</th></tr>
+<tr><td>Хороший</td><td>370</td><td>100</td><td><strong>+270</strong></td></tr>
+<tr><td>Средний</td><td>250</td><td>110</td><td><strong>+140</strong></td></tr>
+<tr><td>Лут-рейд</td><td>270</td><td>90</td><td><strong>+180</strong></td></tr>
+<tr><td>Плохой</td><td>50</td><td>130</td><td><strong>−80</strong></td></tr></table>
+<h3>Модель 10 рейдов</h3>
+<table><tr><th>Рейд</th><th>Чистый</th><th>Накоплено</th><th>Что купить</th></tr>
+<tr><td>1</td><td>+140</td><td>140</td><td>Патроны, бинты</td></tr>
+<tr><td>2</td><td>+180</td><td>320</td><td>Средний рюкзак (150 Ж)</td></tr>
+<tr><td>3</td><td>+270</td><td>590</td><td>Второй ствол (~200 Ж)</td></tr>
+<tr><td>5</td><td>−80</td><td>650</td><td>Только патроны</td></tr>
+<tr><td>7</td><td>+270</td><td>1370</td><td>Репутация «Свой» (500 Ж)</td></tr>
+<tr><td>10</td><td>+270</td><td>1780</td><td>Военный рюкзак (800 Ж)</td></tr></table>
+<h3>Формула ремонта</h3>
+<div class="q">RepairCostЖ = BasePriceЖ × (DurabilityLost% / 100) × 1.15</div>
+<table><tr><th>Тип</th><th>BasePriceЖ</th></tr>
+<tr><td>Пистолеты</td><td>200</td></tr>
+<tr><td>Дробовики</td><td>350</td></tr>
+<tr><td>Автоматы/ПП</td><td>420</td></tr>
+<tr><td>Винтовки</td><td>500</td></tr>
+<tr><td>Тяжёлое</td><td>650</td></tr></table>
+<h3>Цены</h3>
+<table><tr><th>Предмет</th><th>Покупка</th><th>Продажа</th></tr>
+<tr><td>Бинт</td><td>8–15</td><td>3</td></tr>
+<tr><td>ИП-2</td><td>45–80</td><td>20</td></tr>
+<tr><td>AA-7</td><td>90–160</td><td>—</td></tr>
+<tr><td>Морфин</td><td>50–70</td><td>25</td></tr>
+<tr><td>Фильтр</td><td>15–25</td><td>5</td></tr>
+<tr><td>Плита Керамика</td><td>35–60</td><td>15</td></tr>
+<tr><td>Плита Сталь</td><td>50–90</td><td>25</td></tr>
+<tr><td>Плита Титан</td><td>70–120</td><td>40</td></tr>
+<tr><td>Патроны 9мм (10)</td><td>12–20</td><td>5</td></tr>
+<tr><td>Патроны 7.62 (10)</td><td>18–30</td><td>8</td></tr>
+<tr><td>Отмычка</td><td>20–30</td><td>—</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">03</span> EB/LB и миссии</h2><span class="a">▼</span></div><div class="sb">
+<h3>EB (Encounter Budget)</h3>
+<table><tr><th>Тир</th><th>EB</th></tr><tr><td>T0</td><td>70</td></tr><tr><td>T1</td><td>100</td></tr><tr><td>T2</td><td>135</td></tr><tr><td>T3</td><td>170</td></tr></table>
+<h3>EB стоимость юнитов</h3>
+<table><tr><th>Юнит</th><th>EB</th></tr>
+<tr><td>Патруль людей (2–3)</td><td>10–16</td></tr>
+<tr><td>Гарнизон (4–6)</td><td>22–35</td></tr>
+<tr><td>Элитный человек</td><td>18–28</td></tr>
+<tr><td>Стая монстров (3–4)</td><td>12–20</td></tr>
+<tr><td>Элитный монстр</td><td>22–34</td></tr>
+<tr><td>Мини-босс</td><td>40–70</td></tr></table>
+<h3>LB (Loot Budget)</h3>
+<table><tr><th>Тир</th><th>LB</th></tr><tr><td>T0</td><td>60</td></tr><tr><td>T1</td><td>100</td></tr><tr><td>T2</td><td>140</td></tr><tr><td>T3</td><td>180</td></tr></table>
+<h3>Скейлинг 1–4 игрока</h3>
+<table><tr><th>Игроков</th><th>HP врагов</th><th>EB</th><th>Элиты</th></tr>
+<tr><td>1</td><td>×1.0</td><td>×1.0</td><td>Базовые</td></tr>
+<tr><td>2</td><td>×1.15</td><td>×1.3</td><td>+1 элитный</td></tr>
+<tr><td>3</td><td>×1.3</td><td>×1.6</td><td>+2 элитных</td></tr>
+<tr><td>4</td><td>×1.45</td><td>×1.9</td><td>+3 элитных</td></tr></table>
+<h3>3 эталонные миссии</h3>
+<table><tr><th>Миссия</th><th>Тир</th><th>Тип</th><th>EB/LB</th><th>Особенности</th></tr>
+<tr><td>MZ-M01</td><td>T1</td><td>CT1 Retrieval</td><td>100/100</td><td>1 сшивка, 0–1 Каскад. Награда: 100 Ж + 50 Ж + реп +1</td></tr>
+<tr><td>MZ-M02</td><td>T2</td><td>CT4 Sabotage</td><td>135/140</td><td>2 сшивки, Каскад гарант. Награда: 200 Ж + РПК-МЗ</td></tr>
+<tr><td>MZ-M03</td><td>T3</td><td>CT6 Dark Breach</td><td>170/180</td><td>Entry fee 0.30–0.35, wild отключён. Награда: 500 Ж + реп +3</td></tr></table>
+<h3>Контракты CT1–CT6</h3>
+<table><tr><th>Тип</th><th>Название</th><th>Цель</th><th>Драма</th></tr>
+<tr><td>CT1</td><td>Retrieval</td><td>Найти и вынести объект</td><td>Вес/шум/дорога назад</td></tr>
+<tr><td>CT2</td><td>Eliminate</td><td>Ликвидировать цель</td><td>Тактика/позиционка</td></tr>
+<tr><td>CT3</td><td>Survey</td><td>Собрать телеметрию</td><td>Время и риск</td></tr>
+<tr><td>CT4</td><td>Sabotage</td><td>Отключить/подорвать узел</td><td>Реактивные подкрепления</td></tr>
+<tr><td>CT5</td><td>Escort</td><td>Довести груз до Проходчика</td><td>Скорость + контроль</td></tr>
+<tr><td>CT6</td><td>Dark Breach</td><td>Войти в Изнанку</td><td>Рассудок, фильтр, якоря</td></tr></table>
+</div></div>
+</div>
+
+<!-- ===== КАТАЛОГИ ===== -->
+<div class="page" id="cat">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> Оружие: 40/40</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>✅ Канон</strong></div><div><span>Готовность:</span> <strong>85%</strong></div><div><span>Обновлено:</span> <strong>v2.5</strong></div></div>
+<h3>VS (10)</h3>
+<table><tr><th>#</th><th>Название</th><th>Калибр</th><th>Урон</th><th>Маг</th><th>ROF</th><th>Дальн.</th></tr>
+<tr><td>1</td><td>NR-40 (нож)</td><td>melee</td><td>50</td><td>—</td><td>—</td><td>Ближний</td></tr>
+<tr><td>2</td><td>PM-72 «Верный»</td><td>9×18</td><td>18</td><td>8</td><td>300</td><td>25м</td></tr>
+<tr><td>3</td><td>APS-M «Автоматчик»</td><td>9×18</td><td>15</td><td>20</td><td>600</td><td>20м</td></tr>
+<tr><td>4</td><td>IZH-D «Двустволка»</td><td>12к</td><td>80</td><td>2</td><td>60</td><td>10м</td></tr>
+<tr><td>5</td><td>MR-133 «Помпа»</td><td>12к</td><td>75</td><td>6</td><td>50</td><td>12м</td></tr>
+<tr><td>6</td><td>AK-MZ «Рабочий»</td><td>7.62×39</td><td>28</td><td>30</td><td>600</td><td>50м</td></tr>
+<tr><td>7</td><td>AKS-74U «Ублюдок»</td><td>5.45×39</td><td>25</td><td>30</td><td>700</td><td>35м</td></tr>
+<tr><td>8</td><td>PPD-M «Трещотка»</td><td>9×18</td><td>18</td><td>35</td><td>900</td><td>30м</td></tr>
+<tr><td>9</td><td>SKS-MZ «Дедушка»</td><td>7.62×39</td><td>45</td><td>10</td><td>120</td><td>80м</td></tr>
+<tr><td>10</td><td>SVD-MZ «Драгунов»</td><td>7.62×54R</td><td>85</td><td>10</td><td>60</td><td>150м</td></tr></table>
+<h3>Post-MVP (24)</h3>
+<table><tr><th>#</th><th>Название</th><th>Калибр</th><th>Урон</th><th>Маг</th></tr>
+<tr><td>11</td><td>RPK-MZ «Буря»</td><td>7.62×39</td><td>32</td><td>75</td></tr>
+<tr><td>12</td><td>VAL «Тишина»</td><td>9×39</td><td>35</td><td>20</td></tr>
+<tr><td>13</td><td>TT-M «Дыробой»</td><td>7.62×25</td><td>45</td><td>7</td></tr>
+<tr><td>14</td><td>R-66 «Палач»</td><td>Револьверный</td><td>55</td><td>6</td></tr>
+<tr><td>15</td><td>AS-12 «Зачистка»</td><td>12к</td><td>65</td><td>12</td></tr>
+<tr><td>16</td><td>KS-23 «Молот»</td><td>23мм</td><td>150</td><td>3</td></tr>
+<tr><td>17</td><td>AN-94 «Абакан»</td><td>5.45×39</td><td>30</td><td>30</td></tr>
+<tr><td>18</td><td>VSSK «Охотник»</td><td>Крупный</td><td>110</td><td>5</td></tr>
+<tr><td>19</td><td>SV-98 «Точка»</td><td>7.62×54R</td><td>130</td><td>5</td></tr>
+<tr><td>20</td><td>PTRD «Бронебой»</td><td>14.5</td><td>250</td><td>1</td></tr>
+<tr><td>21</td><td>RPG-7MZ «Труба»</td><td>Ракеты</td><td>300</td><td>1</td></tr>
+<tr><td>22</td><td>RPO «Шмель»</td><td>Одноразовый</td><td>250</td><td>1</td></tr>
+<tr><td>23</td><td>DP-28 «Блин»</td><td>7.62</td><td>30</td><td>47</td></tr>
+<tr><td>24</td><td>ПКМ «Печенег»</td><td>7.62×54R</td><td>35</td><td>100</td></tr>
+<tr><td>25</td><td>ЛПО-50 «Пламегрей»</td><td>Огонь</td><td>15/с</td><td>—</td></tr>
+<tr><td>26</td><td>ЭР-3 «Тесла»</td><td>Энергия</td><td>80</td><td>5</td></tr>
+<tr><td>27</td><td>«Разрыватель» АР-0</td><td>Взрыв</td><td>200 AoE</td><td>1</td></tr>
+<tr><td>28</td><td>«Стазис-орудие» ВС-1</td><td>MZ</td><td>100</td><td>3</td></tr>
+<tr><td>29</td><td>«Сингулярность» ГР-0</td><td>MZ</td><td>300</td><td>1</td></tr>
+<tr><td>30</td><td>Мачете «Секач»</td><td>melee</td><td>55</td><td>—</td></tr>
+<tr><td>31</td><td>Кувалда</td><td>melee</td><td>100</td><td>—</td></tr>
+<tr><td>32</td><td>Штык-нож АК</td><td>melee</td><td>40</td><td>—</td></tr>
+<tr><td>33</td><td>«Гадюка»</td><td>9×18</td><td>12</td><td>12</td></tr>
+<tr><td>34</td><td>Обрез</td><td>12к</td><td>70</td><td>2</td></tr></table>
+<h3>Легендарки (6)</h3>
+<table><tr><th>#</th><th>Название</th><th>Калибр</th><th>Урон</th><th>Особенность</th></tr>
+<tr><td>35</td><td>🟠 «Судья»</td><td>Револьверный</td><td>70</td><td>ПРИГОВОР (добивает &lt;30% HP)</td></tr>
+<tr><td>36</td><td>🟠 «Врата Ада»</td><td>12к</td><td>60+горение</td><td>ИНФЕРНО (огонь цепляет)</td></tr>
+<tr><td>37</td><td>🟠 «Гроза»</td><td>7.62×39</td><td>28+электро</td><td>РАЗРЯД (дуга каждые 5 попаданий)</td></tr>
+<tr><td>38</td><td>🟠 «Рельса» ЭМП-7</td><td>Энергия</td><td>200</td><td>ПРОНЗАНИЕ (сквозь цели)</td></tr>
+<tr><td>39</td><td>🟠 «Нуль-Каскад»</td><td>MZ</td><td>150+контам</td><td>КАСКАДНЫЙ РЕЗОНАНС (AoE)</td></tr>
+<tr><td>40</td><td>🟠 «Нуль-Клинок»</td><td>melee</td><td>80</td><td>Игнорирует броню</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> Модули: 20/20</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>#</th><th>Модуль</th><th>Слот</th><th>Редкость</th><th>Эффект</th><th>Адаптация</th></tr>
+<tr><td>1</td><td>Глушитель 9мм</td><td>Barrel</td><td>Uncommon</td><td>Шум −50%</td><td>Low</td></tr>
+<tr><td>2</td><td>Глушитель 7.62</td><td>Barrel</td><td>Rare</td><td>Шум −40%</td><td>High</td></tr>
+<tr><td>3</td><td>Компенсатор</td><td>Barrel</td><td>Uncommon</td><td>Отдача −25%</td><td>Low</td></tr>
+<tr><td>4</td><td>Удлинённый ствол</td><td>Barrel</td><td>Uncommon</td><td>Дальность +15%, точность +5%</td><td>Medium</td></tr>
+<tr><td>5</td><td>Усиленный ствол</td><td>Barrel</td><td>Rare</td><td>Урон +15%, износ +10%</td><td>High</td></tr>
+<tr><td>6</td><td>Коллиматор</td><td>Optic</td><td>Uncommon</td><td>Точность +10%, ADS быстрее</td><td>Low</td></tr>
+<tr><td>7</td><td>Оптика 4×</td><td>Optic</td><td>Uncommon</td><td>Зум ×4, точность +25%</td><td>Medium</td></tr>
+<tr><td>8</td><td>Оптика 8×</td><td>Optic</td><td>Rare</td><td>Зум ×8, точность +30%</td><td>High</td></tr>
+<tr><td>9</td><td>Ночной прицел</td><td>Optic</td><td>Rare</td><td>Видимость в темноте (батареи)</td><td>High</td></tr>
+<tr><td>10</td><td>Тепловизор</td><td>Optic</td><td>Epic</td><td>Сквозь дым (Post-MVP)</td><td>High</td></tr>
+<tr><td>11</td><td>Расширенный магазин</td><td>Magazine</td><td>Uncommon</td><td>+50% патронов, +15% перезарядка</td><td>Medium</td></tr>
+<tr><td>12</td><td>Быстросъёмный</td><td>Magazine</td><td>Uncommon</td><td>Перезарядка −30%</td><td>Medium</td></tr>
+<tr><td>13</td><td>Барабан</td><td>Magazine</td><td>Rare</td><td>×2 патронов, +50% перезарядка</td><td>High</td></tr>
+<tr><td>14</td><td>Резиновый затыльник</td><td>Grip</td><td>Uncommon</td><td>Отдача −15%</td><td>Low</td></tr>
+<tr><td>15</td><td>Эргономичная рукоять</td><td>Grip</td><td>Uncommon</td><td>Точность от бедра +10%</td><td>Low</td></tr>
+<tr><td>16</td><td>Тактический приклад</td><td>Grip</td><td>Rare</td><td>Отдача −20%, точность +10%</td><td>Medium</td></tr>
+<tr><td>17</td><td>Тактический фонарь</td><td>Underbarrel</td><td>Uncommon</td><td>Свет + ослепление</td><td>Low</td></tr>
+<tr><td>18</td><td>ЛЦУ</td><td>Underbarrel</td><td>Uncommon</td><td>Точность от бедра +15%</td><td>Low</td></tr>
+<tr><td>19</td><td>Штык</td><td>Underbarrel</td><td>Uncommon</td><td>Ближний бой + штыковой выпад</td><td>Medium</td></tr>
+<tr><td>20</td><td>Аномальный прицел</td><td>Special</td><td>Epic</td><td>Подсветка аномалий</td><td>High</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">03</span> Медицина: 15/15</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>#</th><th>Предмет</th><th>Тип</th><th>Время</th><th>Эффект</th><th>Побочка</th><th>Крафт</th></tr>
+<tr><td>1</td><td>Бинт</td><td>Bandage</td><td>3с</td><td>Остановка кровотечения</td><td>—</td><td>CLO×2</td></tr>
+<tr><td>2</td><td>ИП-2</td><td>Medkit</td><td>5с</td><td>+25 HP, остановка кровотечения</td><td>—</td><td>CLO×2+CHE×1+SOL×1</td></tr>
+<tr><td>3</td><td>AA-7</td><td>Medkit</td><td>4с</td><td>+50 HP, снимает лёгкое отравление</td><td>—</td><td>City-only, 0–1/цикл</td></tr>
+<tr><td>4</td><td>Антидот</td><td>Injector</td><td>2с</td><td>Снимает отравление</td><td>—</td><td>CHE×2+WAT×1</td></tr>
+<tr><td>5</td><td>Антирад</td><td>Pills</td><td>2с</td><td>−50 радиации</td><td>—</td><td>CHE×3</td></tr>
+<tr><td>6</td><td>Фильтрат</td><td>Pills</td><td>1с</td><td>−50% накопление радиации 10 мин</td><td>—</td><td>CHE×4+WAT×1</td></tr>
+<tr><td>7</td><td>Кровостоп</td><td>Injector</td><td>1с</td><td>Мгновенная остановка кровотечения</td><td>−10 HP</td><td>CHE×2+ELE×1</td></tr>
+<tr><td>8</td><td>Шина полевая</td><td>Tool</td><td>8с</td><td>Лечит перелом</td><td>—</td><td>MEC×3+CLO×2</td></tr>
+<tr><td>9</td><td>Морфин</td><td>Injector</td><td>1с</td><td>Игнор перелома 5 мин, +20 HP</td><td>Слабость 2 мин</td><td>CHE×4+SOL×1</td></tr>
+<tr><td>10</td><td>Адреналин</td><td>Injector</td><td>1с</td><td>+30% скорость, +20% урон 60с</td><td>−20% скорость 120с</td><td>CHE×3+BIO×1</td></tr>
+<tr><td>11</td><td>Нейроблок</td><td>Pills</td><td>2с</td><td>Иммунитет к псих-атакам 3 мин</td><td>Сужение восприятия</td><td>CHE×4+ELE×2</td></tr>
+<tr><td>12</td><td>Антипаразит</td><td>Special</td><td>5с</td><td>Убивает паразита</td><td>−30 HP</td><td>CHE×3+BIO×2</td></tr>
+<tr><td>13</td><td>Стабилизатор-М</td><td>Special</td><td>3с</td><td>Снимает контаминацию</td><td>—</td><td>CHE×5+MZ×1</td></tr>
+<tr><td>14</td><td>Хронодоза</td><td>Special</td><td>1с</td><td>Откат здоровья на 10с назад</td><td>Искажение 30с</td><td>MZ×2+CHE×4</td></tr>
+<tr><td>15</td><td>Нуль-сыворотка</td><td>Special</td><td>5с</td><td>Иммунитет к аномалиям 60с</td><td>Уязвимость ×2 30с</td><td>MZ×5+редкие</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">04</span> Артефакты: 5/5 + Компоненты: 14</h2><span class="a">▼</span></div><div class="sb">
+<h3>Артефакты</h3>
+<table><tr><th>#</th><th>Артефакт</th><th>Эффект</th><th>Побочка</th><th>Цена</th></tr>
+<tr><td>1</td><td>Осколок Зеркала</td><td>+15% защита от аномального урона</td><td>Ложные звуки (шаги)</td><td>180 Ж</td></tr>
+<tr><td>2</td><td>Сердце Улья</td><td>+1.5 HP/мин реген</td><td>Привлекает паразитов</td><td>350 Ж</td></tr>
+<tr><td>3</td><td>Грави-сфера</td><td>−5 кг веса</td><td>Урон от падения ×2</td><td>220 Ж</td></tr>
+<tr><td>4</td><td>Линза Времени</td><td>+10% скорость перезарядки</td><td>−стамина</td><td>280 Ж</td></tr>
+<tr><td>5</td><td>Пыль Пустоты</td><td>+15% стелс в темноте</td><td>Фонарь −30% яркость</td><td>150 Ж</td></tr></table>
+<p>Правила: 2 слота на поясе, фонят, свинцовый контейнер. Продаёт только Коллекционер.</p>
+<h3>Компоненты (14)</h3>
+<table><tr><th>Код</th><th>Название</th><th>Где найти</th></tr>
+<tr><td>SCR</td><td>Металлолом</td><td>Везде</td></tr>
+<tr><td>MEC</td><td>Механизмы</td><td>Автоматоны, техника</td></tr>
+<tr><td>ELE</td><td>Электроника</td><td>Автоматоны, лаборатории</td></tr>
+<tr><td>CAB</td><td>Проводка</td><td>Здания, техника</td></tr>
+<tr><td>CLO</td><td>Ткань</td><td>Одежда, заражённые</td></tr>
+<tr><td>POL</td><td>Полимеры</td><td>Техника, склады</td></tr>
+<tr><td>OPT</td><td>Стекло/оптика</td><td>Аномалии, сейфы (дефицит)</td></tr>
+<tr><td>CHE</td><td>Химикаты</td><td>Химзавод</td></tr>
+<tr><td>SOL</td><td>Спирт/растворитель</td><td>Медпункты, Химзавод</td></tr>
+<tr><td>WAT</td><td>Вода</td><td>Везде</td></tr>
+<tr><td>BIO</td><td>Органика</td><td>Заражённые, Матка, Зарост</td></tr>
+<tr><td>FIL</td><td>Фильтроэлементы</td><td>Химзавод, аномалии (дефицит)</td></tr>
+<tr><td>BAT</td><td>Батареи</td><td>Электроника, военные (дефицит)</td></tr>
+<tr><td>MZ</td><td>Фрагменты MaterZero</td><td>Изнанка, аномальные контейнеры</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">05</span> Перки ЗЕНИТ: 24/24</h2><span class="a">▼</span></div><div class="sb">
+<p>Tier gating: T1 сразу, T2 нужно 2 перка в ветке, T3 нужно 4 перка.</p>
+<h3>Штурм (S)</h3>
+<table><tr><th>ID</th><th>Название</th><th>Эффект</th><th>DATA</th></tr>
+<tr><td>S1</td><td>Подавление</td><td>−15% штраф точности при подавлении</td><td>20</td></tr>
+<tr><td>S2</td><td>Быстрые руки</td><td>−10% перезарядка в приседе</td><td>20</td></tr>
+<tr><td>S3</td><td>Точный глаз</td><td>+10% скорость смены оружия</td><td>20</td></tr>
+<tr><td>S4</td><td>Мастер клина</td><td>+15% скорость устранения клина</td><td>35</td></tr>
+<tr><td>S5</td><td>Контроль отдачи</td><td>−10% сброс ADS после урона</td><td>35</td></tr>
+<tr><td>S6</td><td>Тактическая смена</td><td>+10% скорость доставания вторичного</td><td>35</td></tr>
+<tr><td>S7</td><td>Братство</td><td>Рядом с союзником +10% скорость взаимодействий</td><td>55</td></tr>
+<tr><td>S8</td><td>Тихий шаг</td><td>−10% шум шагов от тяжёлой экипировки</td><td>55</td></tr></table>
+<h3>Выживание (V)</h3>
+<table><tr><th>ID</th><th>Название</th><th>Эффект</th><th>DATA</th></tr>
+<tr><td>V1</td><td>Эффективная аптечка</td><td>+10% эффективность ИП-2</td><td>20</td></tr>
+<tr><td>V2</td><td>Толстая кожа</td><td>+5 сек bleedout</td><td>20</td></tr>
+<tr><td>V3</td><td>Марафонец</td><td>−20% время полевой сборки бинта</td><td>20</td></tr>
+<tr><td>V4</td><td>Быстрый ревив</td><td>−15% время ревива</td><td>35</td></tr>
+<tr><td>V5</td><td>Железный желудок</td><td>−30% длительность дебаффа после ревива</td><td>35</td></tr>
+<tr><td>V6</td><td>Грузчик</td><td>+2 кг к порогам перегруза</td><td>35</td></tr>
+<tr><td>V7</td><td>Регенерация</td><td>−10% штрафы точности при низком HP</td><td>55</td></tr>
+<tr><td>V8</td><td>Второй шанс</td><td>−10% накопление токс-эффектов</td><td>55</td></tr></table>
+<h3>Техника (T)</h3>
+<table><tr><th>ID</th><th>Название</th><th>Эффект</th><th>DATA</th></tr>
+<tr><td>T1</td><td>Чистый инструмент</td><td>Чистка эффективнее</td><td>20</td></tr>
+<tr><td>T2</td><td>Экономный крафт</td><td>−10% WU на базовые рецепты</td><td>20</td></tr>
+<tr><td>T3</td><td>Быстрая связь</td><td>−20% кулдаун радио-команд</td><td>20</td></tr>
+<tr><td>T4</td><td>Быстрый сканер</td><td>Эхолокатор −1с кулдаун</td><td>35</td></tr>
+<tr><td>T5</td><td>Полевой крафт</td><td>Крафт на миссии (базовые предметы)</td><td>35</td></tr>
+<tr><td>T6</td><td>Навигатор L1</td><td>Доступ к CT6, cost 1 SZ</td><td>55</td></tr>
+<tr><td>T7</td><td>Навигатор L2</td><td>Дикие разрывы, cost 2 SZ</td><td>70</td></tr>
+<tr><td>T8</td><td>SZ_MAX +1</td><td>Максимум SZ +1 (2→3)</td><td>55</td></tr></table>
+</div></div>
+</div>
+
+<!-- ===== ЛОКАЦИИ (ПУСТАЯ) ===== -->
+<div class="page" id="loc">
+<div class="empty-page">
+<h2>🗺️ Локации</h2>
+<p>Раздел в разработке. Здесь будут детальные карты и дизайн-документы локаций: Прометей, Химзавод, Мёртвый лес, Заря-7, Изнанка.</p>
+</div>
+</div>
+
+<!-- ===== АРТЫ (ПУСТАЯ) ===== -->
+<div class="page" id="art">
+<div class="empty-page">
+<h2>🎨 Арты и референсы</h2>
+<p>Раздел зарезервирован для концепт-артов персонажей, врагов, локаций и оружия. Генерация изображений будет добавлена позже.</p>
+</div>
+</div>
+
+<!-- ===== ТЕХ + VS ===== -->
+<div class="page" id="tech">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> Технические требования</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>🟡 Черновик</strong></div><div><span>Готовность:</span> <strong>45%</strong></div><div><span>Обновлено:</span> <strong>v2.5</strong></div></div>
+<table><tr><th>Параметр</th><th>MVP/VS</th><th>Полная игра</th></tr>
+<tr><td>Движок</td><td>Unity 6 / Godot 4.4</td><td>UE5 (при расширении)</td></tr>
+<tr><td>Графика</td><td>Low-poly / Stylized 3D</td><td>Stylized 3D</td></tr>
+<tr><td>Сеть</td><td>P2P Listen Server</td><td>Dedicated (позже)</td></tr>
+<tr><td>Сейвы</td><td>Только Рубеж</td><td>Только Рубеж</td></tr></table>
+<h4>Целевые платформы</h4>
+<table><tr><th>Профиль</th><th>CPU</th><th>GPU</th><th>RAM</th><th>Цель</th></tr>
+<tr><td>Минимум</td><td>i5-8400 / R5 2600</td><td>GTX 1060 6GB</td><td>16 GB</td><td>1080p Low, 30–45 FPS</td></tr>
+<tr><td>Рекомендуемый</td><td>i7-10700 / R7 3700X</td><td>RTX 3070</td><td>32 GB</td><td>1440p High, 60 FPS</td></tr>
+<tr><td>Ультра</td><td>i9-12900K / R9 5900X</td><td>RTX 4080</td><td>64 GB</td><td>4K Ultra, 60 FPS</td></tr></table>
+<p>SSD обязателен.</p>
+<h4>DataTables (для реализации)</h4>
+<p style="font-family:var(--fm);font-size:.8em">AmmoTypes, ArmorMaterials, PlateSKUs, Weapons, Attachments, Anomalies, CascadeParams, ZenitPerks, SZ, CityItems, TraderRotations, PriceMultipliers, LootTables, LootByBiome, ContainerSpawns, MissionConfigs, BalanceTuning.json</p>
+<h4>Debug HUD</h4>
+<p style="font-family:var(--fm);font-size:.8em">CascadeRisk, EB/LB, DATA, SZ, Sanity, DIRT/COND</p>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> Vertical Slice</h2><span class="a">▼</span></div><div class="sb">
+<div class="mb"><div><span>Статус:</span> <strong>✅ Утверждён</strong></div><div><span>Готовность:</span> <strong>100%</strong></div><div><span>Обновлено:</span> <strong>v2.5</strong></div></div>
+<table><tr><th>Категория</th><th>Состав</th></tr>
+<tr><td>Локации</td><td>Точка Восход, Рубеж, Город (базовый), Прометей</td></tr>
+<tr><td>Враги</td><td>Шатун, Крикун, Глухарь, Дозорный-Стрелок, Дозорный-Наводчик, Осколок ×2</td></tr>
+<tr><td>Оружие</td><td>NR-40, PM-72, AK-MZ, MR-133, SKS-MZ</td></tr>
+<tr><td>Аномалии</td><td>Масс-сдвиг, Грозовой узел, Реагентный туман</td></tr>
+<tr><td>Контракт</td><td>CT1 Retrieval</td></tr>
+<tr><td>Каскад</td><td>1 за рейд, телеграфы 70/85/95</td></tr>
+<tr><td>Кооп</td><td>2 игрока, Мост → гость → рейд → эвакуация</td></tr>
+<tr><td>АИДА</td><td>~80 реплик, Стадия 1–2</td></tr>
+<tr><td>Предметы</td><td>Фонарь (бесконечный), противогаз, 3 фильтра</td></tr>
+<tr><td>Лут</td><td>28–35 точек на Прометее</td></tr>
+<tr><td>Срок</td><td>10 недель</td></tr></table>
+<h3>Опыт игрока (первые 60 мин)</h3>
+<table><tr><th>Время</th><th>Событие</th></tr>
+<tr><td>0:00–29:00</td><td>Пролог (6 блоков)</td></tr>
+<tr><td>29:00–32:00</td><td>Ядро Рубежа, автосейв</td></tr>
+<tr><td>32:00–37:00</td><td>Восстановление Моста Резонанса</td></tr>
+<tr><td>37:00–42:00</td><td>Первый визит в Город, контракт</td></tr>
+<tr><td>42:00–45:00</td><td>Засада Осколков (если триггер)</td></tr>
+<tr><td>45:00–50:00</td><td>Подготовка в Рубеже</td></tr>
+<tr><td>50:00+</td><td>Проходчик → Прометей → рейд</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">03</span> Монетизация и дорожная карта</h2><span class="a">▼</span></div><div class="sb">
+<p><strong>Модель:</strong> Premium (разовая покупка). Без микротранзакций. Без battle pass.</p>
+<p><strong>DLC (Post-MVP):</strong> новые локации, враги, боссы, косметика для Рубежа и Квартиры (не влияет на геймплей).</p>
+<h3>Дорожная карта</h3>
+<table><tr><th>Фаза</th><th>Содержание</th><th>Срок</th></tr>
+<tr><td>Vertical Slice</td><td>Пролог + Прометей + Город + 7 врагов + 5 стволов + Каскад + кооп</td><td>10 недель</td></tr>
+<tr><td>MVP</td><td>Акт 1 (13 миссий) + Изнанка (pocket) + полный Город + кооп 2</td><td>—</td></tr>
+<tr><td>Early Access</td><td>Акт 2 + Химзавод + Мёртвый лес + Вольные + 4 игрока</td><td>—</td></tr>
+<tr><td>Full Release</td><td>Акт 3 + Заря-7 + все враги + все оружия</td><td>—</td></tr>
+<tr><td>Post-Launch</td><td>Эдем, Красный Октябрь, Рубикон, NG+, косметика</td><td>—</td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">04</span> UI/UX</h2><span class="a">▼</span></div><div class="sb">
+<h3>ОКО HUD</h3>
+<table><tr><th>Элемент</th><th>Расположение</th></tr>
+<tr><td>Здоровье (4 сегмента)</td><td>Левый нижний</td></tr>
+<tr><td>Стамина</td><td>Под здоровьем</td></tr>
+<tr><td>Статусы (CAT_A–F)</td><td>Левый край, вертикально</td></tr>
+<tr><td>Оружие/патроны</td><td>Правый нижний</td></tr>
+<tr><td>Компас-полоса</td><td>Верхний центр</td></tr>
+<tr><td>Каскад-метр</td><td>Верхний правый</td></tr></table>
+<h3>Accessibility</h3>
+<ul>
+<li>Head bob: slider + off</li>
+<li>Colorblind filters (Tritanopia, Deuteranopia)</li>
+<li>PTT обязательный вариант</li>
+<li>Субтитры: все реплики АИДЫ + звуковые события</li>
+</ul>
+</div></div>
+</div>
+
+<!-- ===== АУДИТ ===== -->
+<div class="page" id="aud">
+<div class="tbar"><button class="btn btn-o" onclick="togAll()">Свернуть всё</button></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">01</span> Changelog</h2><span class="a">▼</span></div><div class="sb">
+<div class="ec"><h4>v2.5 (текущая)</h4>
+<ul>
+<li>Полный ребилд сайта в профессиональном стиле (Inter + JetBrains Mono)</li>
+<li>Боковая навигация вместо табов</li>
+<li>Карточная система врагов с тегами</li>
+<li>Все 47 разделов MZ_MASTER_v2.4 интегрированы</li>
+<li>Разделы «Локации» и «Арты» — пустые заглушки</li>
+</ul></div>
+<div class="ec"><h4>v2.4</h4>
+<ul>
+<li>Переименование всех врагов в стиле советской вселенной</li>
+<li>Волна 2 карточек: Осколок, Вожак, Поджигатель, Вольный-Оперативник, Вольный-Наводчик «Ястреб»</li>
+<li>Восстановлены: ОКО/Эхолокатор, Шум, Weapon Mastery 2.0, Калибры/Pen, Каскад полные числа, Лут-таблица</li>
+</ul></div>
+<div class="ec"><h4>v2.3</h4><ul><li>Волна 1 карточек: Зарост, Постовой-Л/С/Т, Мрак, Серп, Матка+Рой</li></ul></div>
+<div class="ec"><h4>v2.2</h4><ul><li>Эволюция АИДЫ замедлена, Акт 1 (13 миссий), Изнанка 20+ миров, ТУР, VR Полигон, Нейро-эхо, истощение лута, динамические события</li></ul></div>
+<div class="ec"><h4>v2.1</h4><ul><li>Интеграция MZ_OLD: 40 оружий, 20 модулей, 15 медикаментов, формула брони, EB/LB, кооп-дизайн, Город</li></ul></div>
+<div class="ec"><h4>v1.2</h4><ul><li>Живой канон, Пролог, Акт 3, 20 противоречий разрешены</li></ul></div>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">02</span> Анти-эксплойт (8)</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>#</th><th>Дыра</th><th>Решение</th><th>Статус</th></tr>
+<tr><td>1</td><td>Вес не влияет на Каскад</td><td>Перегруз +5 риска за каждые 10 кг</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td>2</td><td>Кооп: гость фармит лут для хоста</td><td>Квестовые падают при выходе гостя</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td>3</td><td>Контракт бесконечно повторять</td><td>Контракт один раз. После смерти — новый.</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td>4</td><td>Засада не спавнится ночью</td><td>Спавнится днём и ночью. Ночью больше.</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td>5</td><td>Кемпинг у дома в ожидании Каскада</td><td>Каскад НЕ обновляет лут. ИЛИ 2 дня, ИЛИ 2 сна.</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td>6</td><td>Дюп через сон торговцев</td><td>Обновление только после успешного рейда</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td>7</td><td>Сейв в квартире</td><td>Квартира НЕ сейв. Только Рубеж.</td><td><span class="tg tg-g">✅</span></td></tr>
+<tr><td>8</td><td>Рубеж гостя на паузе = нет штрафа</td><td>Правильно. Не менять.</td><td><span class="tg tg-g">✅</span></td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">03</span> Открытые вопросы</h2><span class="a">▼</span></div><div class="sb">
+<table><tr><th>#</th><th>Вопрос</th><th>Приоритет</th></tr>
+<tr><td>1</td><td>Карточки: Таран, Утроба, Капканщик (Заражённые)</td><td><span class="tg tg-r">🔴 Критично</span></td></tr>
+<tr><td>2</td><td>Карточки: Голос Нуля (Глашатай, Проводник, Одержимый)</td><td><span class="tg tg-r">🔴 Критично</span></td></tr>
+<tr><td>3</td><td>Карточки: Аберрации (Пробой, Излом, Наблюдатель, Гул, Сдвиг)</td><td><span class="tg tg-r">🔴 Критично</span></td></tr>
+<tr><td>4</td><td>Карточки: Изнанка (11 угроз)</td><td><span class="tg tg-y">🟡 Высокий</span></td></tr>
+<tr><td>5</td><td>Боссы: Колосс, Часовой</td><td><span class="tg tg-y">🟡 Высокий</span></td></tr>
+<tr><td>6</td><td>АИДА: 40+ реплик для Актов 1–3</td><td><span class="tg tg-y">🟡 Высокий</span></td></tr>
+<tr><td>7</td><td>UI wireframes (детальные)</td><td><span class="tg tg-y">🟡 Высокий</span></td></tr>
+<tr><td>8</td><td>Дуги NPC Рассвета (Зиновьев, Елена, Павел)</td><td><span class="tg tg-y">🟠 Средний</span></td></tr>
+<tr><td>9</td><td>Погодная система</td><td><span class="tg tg-y">🟠 Средний</span></td></tr>
+<tr><td>10</td><td>Эдем: концепт или вырезать</td><td><span class="tg tg-y">🟠 Средний</span></td></tr>
+<tr><td>11</td><td>Акт 2: полная структура</td><td><span class="tg tg-c">🟢 Отложено</span></td></tr>
+<tr><td>12</td><td>Акт 3: упрощение босс-файта</td><td><span class="tg tg-c">🟢 Отложено</span></td></tr></table>
+</div></div>
+
+<div class="sec"><div class="sh" onclick="tg(this)"><h2><span class="n">04</span> Готовность проекта</h2><span class="a">▼</span></div><div class="sb">
+<div class="bar"><span class="lb">Лор / Хронология</span><div class="bg"><div class="fl" style="width:85%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">85%</span></div>
+<div class="bar"><span class="lb">Нарратив / АИДА</span><div class="bg"><div class="fl" style="width:75%;background:var(--rust)"></div></div><span class="nm" style="color:var(--rust)">75%</span></div>
+<div class="bar"><span class="lb">Core Loop</span><div class="bg"><div class="fl" style="width:95%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">95%</span></div>
+<div class="bar"><span class="lb">Каскад / Изнанка</span><div class="bg"><div class="fl" style="width:90%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">90%</span></div>
+<div class="bar"><span class="lb">Экономика</span><div class="bg"><div class="fl" style="width:90%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">90%</span></div>
+<div class="bar"><span class="lb">Оружие / Модули</span><div class="bg"><div class="fl" style="width:85%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">85%</span></div>
+<div class="bar"><span class="lb">Враги (карточки)</span><div class="bg"><div class="fl" style="width:47%;background:var(--red)"></div></div><span class="nm" style="color:var(--red)">47%</span></div>
+<div class="bar"><span class="lb">Пролог</span><div class="bg"><div class="fl" style="width:100%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">100%</span></div>
+<div class="bar"><span class="lb">Акт 1</span><div class="bg"><div class="fl" style="width:90%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">90%</span></div>
+<div class="bar"><span class="lb">Акт 2</span><div class="bg"><div class="fl" style="width:5%;background:var(--red)"></div></div><span class="nm" style="color:var(--red)">5%</span></div>
+<div class="bar"><span class="lb">Акт 3</span><div class="bg"><div class="fl" style="width:65%;background:var(--rust)"></div></div><span class="nm" style="color:var(--rust)">65%</span></div>
+<div class="bar"><span class="lb">Город</span><div class="bg"><div class="fl" style="width:100%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">100%</span></div>
+<div class="bar"><span class="lb">Кооп</span><div class="bg"><div class="fl" style="width:100%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">100%</span></div>
+<div class="bar"><span class="lb">UI / UX</span><div class="bg"><div class="fl" style="width:30%;background:var(--red)"></div></div><span class="nm" style="color:var(--red)">30%</span></div>
+<div class="bar"><span class="lb">Арт</span><div class="bg"><div class="fl" style="width:80%;background:var(--toxin)"></div></div><span class="nm" style="color:var(--toxin)">80%</span></div>
+<div class="bar"><span class="lb"><strong>ВСЕГО</strong></span><div class="bg"><div class="fl" style="width:89%;background:var(--mz-g)"></div></div><span class="nm" style="color:var(--mz-g)"><strong>~89%</strong></span></div>
+</div></div>
+
+</div><!-- /aud -->
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<div class="ftr">MATERZERO — GDD v2.5 | Живой канон | ~89% готовности | Инди-проект (1 человек + ИИ)</div>
+
+<script>
+function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.side nav a').forEach(t=>t.classList.remove('on'));document.getElementById(id).classList.add('on');el.classList.add('on');window.scrollTo(0,0)}
+function tg(h){h.parentElement.classList.toggle('shut')}
+function togAll(){document.querySelectorAll('.page.on .sec').forEach(s=>{const a=[...document.querySelectorAll('.page.on .sec')].every(x=>x.classList.contains('shut'));if(a)s.classList.remove('shut');else s.classList.add('shut')})}
+function dlAll(){
+const md=`# MATERZERO — GDD v2.5
+Полный мастер-документ. См. MZ_MASTER_v2.4.md в базе знаний проекта.
+Этот файл — визуализация сайта. Для загрузки в проект используйте MZ_MASTER_v2.4.md.
+
+## Разделы сайта:
+1. Обзор (паспорт, правила канона, палитра)
+2. Геймплей (Core Loop, смерть, Каскад, ОКО, шум, инвентарь, лут, Weapon Mastery, броня, статусы, аномалии, сшивки)
+3. Изнанка (механика, 20+ миров, Пеленгатор, Сектор Нуль, враги)
+4. Хаб и Город (Рубеж, Проходчик, ТУР, VR Полигон, Нейро-эхо, Город, Кооп)
+5. Нарратив (хронология, АИДА, Пролог, Акт 1-3)
+6. Враги (ростер 45, карточки 21)
+7. Баланс (TTK, экономика, формулы, контракты, миссии, скейлинг)
+8. Каталоги (оружие 40, модули 20, медицина 15, артефакты 5, компоненты 14, перки 24)
+9. Локации (пусто)
+10. Арты (пусто)
+11. Тех и VS
+12. Аудит (changelog, анти-эксплойт, открытые вопросы, готовность)
+
+Готовность: ~89%
+`;
+const b=new Blob([md],{type:'text/markdown;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='MaterZero_GDD_v2.5.md';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "move",
+    "axis": "X",
+    "pointer_changed_data": true,
+    "undo_exact": true
+  },
+  {
+    "mode": "move",
+    "axis": "Y",
+    "pointer_changed_data": true,
+    "undo_exact": true
+  },
+  {
+    "mode": "move",
+    "axis": "Z",
+    "pointer_changed_data": true,
+    "undo_exact": true
+  },
+  {
+    "mode": "rotate",
+    "axis": "X",
+    "pointer_changed_data": true,
+    "undo_exact": true
+  },
+  {
+    "mode": "rotate",
+    "axis": "Y",
+    "pointer_changed_data": true,
+    "undo_exact": true
+  },
+  {
+    "mode": "rotate",
+    "axis": "Z",
+    "pointer_changed_data": true,
+    "undo_exact": true
+  },
+  {
+    "mode": "scale",
+    "axis": "X",
+    "pointer_changed_data": true,
+    "undo_exact": true
+  },
+  {
+    "mode": "scale",
+    "axis": "Y",
+    "pointer_changed_data": true,
+    "undo_exact": true
+  },
+  {
+    "mode": "scale",
+    "axis": "Z",
+    "pointer_changed_data": true,
+    "undo_exact": true
+  },
+  {
+    "escape_cancels_transaction": true
+  },
+  {
+    "native_numeric_validation_preserves_scene": true
+  }
+]

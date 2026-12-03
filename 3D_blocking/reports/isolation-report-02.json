@@ -1,0 +1,24 @@
+{
+  "compared_regular_files": 145,
+  "current_regular_files": 145,
+  "hash": "SHA-256",
+  "added": [],
+  "removed": [],
+  "changed": [],
+  "working_database_unchanged": true,
+  "runtime": "Isolated static frontend and read-only file server, no working GDD API or database import.",
+  "exclusions": [
+    ".cache",
+    ".git",
+    ".pytest_cache",
+    ".venv",
+    "__pycache__",
+    "node_modules",
+    "venv",
+    "*.pyc",
+    "*.pyo",
+    "*-wal",
+    "*-shm",
+    "*.lock"
+  ]
+}

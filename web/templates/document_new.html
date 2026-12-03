@@ -1,0 +1,10 @@
+{% from '_journal_fields.html' import journal_fields with context %}{% extends 'base.html' %}{% block title %}Новый документ{% endblock %}{% block content %}<div class="page-heading"><div><p class="eyebrow">KNOWLEDGE BASE / NEW</p><h1>Новый документ</h1><p class="muted">Страница появится в навигации, поиске и полном экспорте.</p></div></div><form method="post" class="panel editor-form" data-dirty-form><input type="hidden" name="csrf" value="{{ csrf }}"><label for="title">Название *</label><input id="title" name="title" required maxlength="200"><label for="category">Раздел *</label><input id="category" name="category" list="category-options" required maxlength="100"><datalist id="category-options">{% for c in categories %}<option value="{{ c.category }}">{% endfor %}</datalist><label for="body">Markdown</label><textarea id="body" name="body" class="code-editor" rows="20" data-draft-key="new-document"># Назначение
+
+## Правила и ограничения
+
+## Связанные системы
+
+## Открытые вопросы
+
+## Критерии проверки
+</textarea>{{ journal_fields('document_new') }}<div class="form-actions"><button class="button primary">Создать документ</button><button id="draft-recover" type="button" class="button" hidden>Восстановить черновик</button><span id="draft-state" class="muted"></span></div></form>{% endblock %}

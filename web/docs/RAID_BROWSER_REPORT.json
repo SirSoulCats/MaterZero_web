@@ -1,0 +1,30 @@
+{
+  "mode": "read-only content smoke; not CWV or full a11y",
+  "checks": [
+    {
+      "width": 1440,
+      "document": "raid-spec-01",
+      "status": 200,
+      "page_overflow": false
+    },
+    {
+      "width": 1440,
+      "document": "raid-qa-01",
+      "status": 200,
+      "page_overflow": false
+    },
+    {
+      "width": 390,
+      "document": "raid-spec-01",
+      "status": 200,
+      "page_overflow": false
+    },
+    {
+      "width": 390,
+      "document": "raid-qa-01",
+      "status": 200,
+      "page_overflow": false
+    }
+  ],
+  "page_errors": []
+}

@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "Pointer rectangle creates hollow room floor+walls at active base Z",
+    "Concave six-point contour -> solid prism; Enter commits",
+    "Self-crossing contour rejected without mutation; Escape clears draft",
+    "Native-button creation alternative, no pointer drawing required",
+    "All five palette primitives create shared CPU/GPU geometry",
+    "Seven marker types + text, label, optional object link and independent individual color",
+    "Shift-click add + exact group ΔXYZ; one Undo/Redo preserves every object",
+    "Group color is one exact undo operation",
+    "Real group XY pointer move preserves relative offsets/Z; Escape rolls back; release = one Undo",
+    "Shift-click removes; Shift-marquee selects contained objects excluding hidden/locked",
+    "Raised object pickable in editable plan although not intersecting section; projections separate",
+    "v02 exact JSON round trip + WebGL context restore with all new kinds",
+    "Deleting spatial target clears marker link; Undo restores target + link atomically",
+    "Forced no-WebGL fallback renders v02 CPU scene in editable 2D",
+    "Mobile view-only disables new creation tools",
+    "No JavaScript page errors"
+  ],
+  "errors": []
+}

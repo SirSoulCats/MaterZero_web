@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block title %}Новая запись · Changelog{% endblock %}{% block crumb %}Changelog / Новая запись{% endblock %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CURATED CHANGE RECORD</p><h1>Новая запись Changelog</h1><p class="muted">Текущая версия {{ version }}. Эта форма не меняет версию, игровые правила или статус согласования других материалов.</p></div></div>
+{# MWG forms/forms: native labels, field constraints and POST. MWG accessibility/accessibility: preserve native focus and form semantics. #}
+<form action="/changelog/new" method="post" class="panel editor-form journal-form" aria-label="Добавление записи Changelog">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label for="summary">Что изменено * · до 300 символов</label><input name="summary" id="summary" maxlength="300" required>
+<div class="form-grid"><div><label for="new-category">Категория *</label><select id="new-category" name="category" required>{% for cat in change_categories %}<option value="{{ cat }}">{{ cat }}</option>{% endfor %}</select></div><div><label for="occurred-on">Дата события *</label><input id="occurred-on" name="occurred_on" type="date" value="{{ today }}" required></div></div>
+<label for="scope">Раздел / система / область * · до 200 символов</label><input id="scope" name="scope" maxlength="200" required>
+<label for="detail">Описание изменения * · до 20 000 символов</label><textarea id="detail" name="detail" rows="5" maxlength="20000" required></textarea>
+<label for="reason">Причина * · до 4000 символов</label><textarea id="reason" name="reason" rows="3" maxlength="4000" required></textarea>
+<fieldset><legend>Кто инициировал *</legend><label><input type="radio" name="initiator" value="Автор" required checked> Автор</label><label><input type="radio" name="initiator" value="Агент" required> Агент</label></fieldset>
+<p class="muted small-text">Инициатор указан отправителем. В локальном редакторе нет проверки личности; это не цифровая подпись и не система авторизации.</p>
+<label for="discussion-ref">Основание / контекст обсуждения · до 4000 символов</label><textarea id="discussion-ref" name="discussion_ref" rows="3" maxlength="4000" placeholder="Цитата решения или пояснение, почему отдельное обсуждение не требовалось"></textarea>
+<label for="discussion-url">Постоянная ссылка на обсуждение, если доступна</label><input id="discussion-url" name="discussion_url" type="url" maxlength="2000" placeholder="https://…">
+<label for="target-url">Материал · внутренний путь или HTTP(S)-ссылка</label><input id="target-url" name="target_url" maxlength="2000" placeholder="/documents/gp-02">
+<label for="supersedes">Номер записи, которую уточняем · необязательно</label><input id="supersedes" name="supersedes" type="number" min="1" step="1" value="{{ supersedes }}">
+<div class="form-actions"><button type="submit" class="button primary">Добавить запись</button><a class="text-button" href="/changelog">Отмена</a></div>
+</form>{% endblock %}

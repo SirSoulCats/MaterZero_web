@@ -1,0 +1,11 @@
+{% macro journal_fields(prefix, api=false) -%}
+{# MWG forms/forms: native labelled optional fields; explicit save remains the only mutation. #}
+<details class="history-details journal-context" {% if api %}data-api-journal{% endif %}><summary>Основание изменения для журнала</summary>
+<p class="muted small-text">Если поля оставить пустыми, операция всё равно будет записана, но отсутствие основания будет отмечено. Инициатор — декларация, не проверка личности.</p>
+<label for="{{ prefix }}-reason">Почему вносится изменение · до 4000 символов</label><textarea id="{{ prefix }}-reason" name="journal_reason" rows="2" maxlength="4000"></textarea>
+<label for="{{ prefix }}-category">Категория Changelog</label><select id="{{ prefix }}-category" name="journal_category"><option value="">По типу операции</option>{% for cat in change_categories %}<option value="{{ cat }}">{{ cat }}</option>{% endfor %}</select>
+<label for="{{ prefix }}-initiator">Инициатор</label><select id="{{ prefix }}-initiator" name="journal_initiator"><option value="Автор">Автор</option><option value="Агент">Агент</option></select>
+<label for="{{ prefix }}-discussion">Основание / контекст обсуждения · до 4000 символов</label><textarea id="{{ prefix }}-discussion" name="journal_discussion_ref" rows="2" maxlength="4000"></textarea>
+<label for="{{ prefix }}-discussion-url">Постоянная ссылка на обсуждение, если есть</label><input id="{{ prefix }}-discussion-url" name="journal_discussion_url" type="url" maxlength="2000" placeholder="https://…">
+</details>
+{%- endmacro %}

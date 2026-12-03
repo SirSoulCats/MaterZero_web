@@ -1,0 +1,445 @@
+{
+  "schema": "mz-spatial-lab/2",
+  "name": "White Box · искусственный пример 02",
+  "units": "m",
+  "axes": "XY-plan / Z-up",
+  "objects": [
+    {
+      "id": "room-a",
+      "name": "Комната · прямоугольник",
+      "kind": "room",
+      "position": [
+        -7.5,
+        -2,
+        4
+      ],
+      "size": [
+        7,
+        6,
+        3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "outline": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ],
+      "wallThickness": 0.18,
+      "floorThickness": 0.15
+    },
+    {
+      "id": "room-b",
+      "name": "Комната · L-контур",
+      "kind": "room",
+      "position": [
+        4,
+        -1.5,
+        4
+      ],
+      "size": [
+        8,
+        7,
+        3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "outline": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.07142857142857142
+        ],
+        [
+          0,
+          -0.07142857142857142
+        ],
+        [
+          0,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ],
+      "wallThickness": 0.18,
+      "floorThickness": 0.15
+    },
+    {
+      "id": "volume-a",
+      "name": "Объём из контура",
+      "kind": "prism",
+      "position": [
+        -9,
+        5.5,
+        4
+      ],
+      "size": [
+        4,
+        3,
+        3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "outline": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          0.25,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "id": "box",
+      "name": "box",
+      "kind": "box",
+      "position": [
+        -2,
+        5,
+        4
+      ],
+      "size": [
+        1.5,
+        1.5,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "tag": "Цвет задаёт автор, не правило"
+    },
+    {
+      "id": "slab",
+      "name": "slab",
+      "kind": "slab",
+      "position": [
+        0.5,
+        5,
+        4
+      ],
+      "size": [
+        2,
+        2,
+        0.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#a3b9b1",
+      "visible": true,
+      "level": 4,
+      "tag": ""
+    },
+    {
+      "id": "ramp",
+      "name": "ramp",
+      "kind": "ramp",
+      "position": [
+        3,
+        5,
+        4
+      ],
+      "size": [
+        1.5,
+        1.5,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "tag": ""
+    },
+    {
+      "id": "cylinder",
+      "name": "cylinder",
+      "kind": "cylinder",
+      "position": [
+        5.5,
+        5,
+        4
+      ],
+      "size": [
+        1.5,
+        1.5,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#c5aa8e",
+      "visible": true,
+      "level": 4,
+      "tag": ""
+    },
+    {
+      "id": "sphere",
+      "name": "sphere",
+      "kind": "sphere",
+      "position": [
+        8,
+        5,
+        4
+      ],
+      "size": [
+        1.5,
+        1.5,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#9db6c2",
+      "visible": true,
+      "level": 4,
+      "tag": ""
+    },
+    {
+      "id": "m-entry",
+      "name": "Вход",
+      "kind": "marker",
+      "position": [
+        -10,
+        9,
+        4
+      ],
+      "size": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "markerType": "entry",
+      "note": "Условное указание. Не игровая логика.",
+      "targetId": "room-a"
+    },
+    {
+      "id": "m-exit",
+      "name": "Выход",
+      "kind": "marker",
+      "position": [
+        -7,
+        9,
+        4
+      ],
+      "size": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "markerType": "exit",
+      "note": "Условное указание. Не игровая логика.",
+      "targetId": ""
+    },
+    {
+      "id": "m-loot",
+      "name": "Лут",
+      "kind": "marker",
+      "position": [
+        -4,
+        9,
+        4
+      ],
+      "size": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "markerType": "loot",
+      "note": "Условное указание. Не игровая логика.",
+      "targetId": ""
+    },
+    {
+      "id": "m-enemy",
+      "name": "Враг",
+      "kind": "marker",
+      "position": [
+        -1,
+        9,
+        4
+      ],
+      "size": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "markerType": "enemy",
+      "note": "Условное указание. Не игровая логика.",
+      "targetId": ""
+    },
+    {
+      "id": "m-goal",
+      "name": "Цель",
+      "kind": "marker",
+      "position": [
+        2,
+        9,
+        4
+      ],
+      "size": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "markerType": "goal",
+      "note": "Условное указание. Не игровая логика.",
+      "targetId": ""
+    },
+    {
+      "id": "m-passage",
+      "name": "Проход",
+      "kind": "marker",
+      "position": [
+        5,
+        9,
+        4
+      ],
+      "size": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "markerType": "passage",
+      "note": "Условное указание. Не игровая логика.",
+      "targetId": ""
+    },
+    {
+      "id": "m-note",
+      "name": "Заметка",
+      "kind": "marker",
+      "position": [
+        8,
+        9,
+        4
+      ],
+      "size": [
+        0.45,
+        0.45,
+        0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#bfc4c3",
+      "visible": true,
+      "level": 4,
+      "markerType": "note",
+      "note": "Условное указание. Не игровая логика.",
+      "targetId": ""
+    }
+  ]
+}

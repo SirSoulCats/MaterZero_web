@@ -1,0 +1,1 @@
+"""MATERZERO Studio application package."""

@@ -1,0 +1,195 @@
+{
+  "release": "GDD 0.1.0 / V-A + J-A",
+  "session_date": "2026-12-01",
+  "date_note": "Дата рабочего контекста. UTC регистрации формирует среда; метки 2026-12-02 не подменяют даты событий. Исторические расхождения 1/2 декабря сохранены.",
+  "versions": {
+    "gdd": "0.1.0",
+    "legacy": "2.5",
+    "studio": "0.1.0",
+    "schema": 2
+  },
+  "approval_entry_id": 8,
+  "before_archive": "MATERZERO_before_VA_JA.zip",
+  "all_documents_unchanged": 69,
+  "original_document_hashes_verified": 67,
+  "data_comparison": {
+    "entities": {
+      "original_rows": 195,
+      "unchanged": true
+    },
+    "assets": {
+      "original_rows": 3,
+      "unchanged": true
+    },
+    "asset_links": {
+      "original_rows": 6,
+      "unchanged": true
+    },
+    "boards": {
+      "original_rows": 11,
+      "unchanged": true
+    },
+    "events": {
+      "original_rows": 7,
+      "unchanged": true
+    }
+  },
+  "original_source_hashes_verified": {
+    "addition_v2.5.json": {
+      "sha256": "638c0a13a4275ae2fb4d8e83fc6e640c20cf62c6b9097643e2797b0ac2d9ed4f",
+      "bytes": 66031
+    },
+    "old_gdd_v2.5.html": {
+      "sha256": "fad98419c1c1d77ac64c83ae669099d5d072f3eccb3486e85648e69078113ef2",
+      "bytes": 130020
+    }
+  },
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "counts": {
+    "documents": 69,
+    "entities": 195,
+    "assets": 3,
+    "boards": 11,
+    "events": 11,
+    "change_entries": 11,
+    "gdd_versions": 1
+  },
+  "pytest": {
+    "passed": 53,
+    "duration_seconds": 21.57
+  },
+  "browser_smoke": {
+    "checks": [
+      "Основные страницы: HTTP 200, без горизонтального переполнения при 1440px",
+      "Редактирование Markdown, сохранение, история и восстановление",
+      "Создание нового документа",
+      "Схема: пример, стрелки, Pointer Events, переименование, сохранение и перезагрузка",
+      "Загрузка PNG, связи многие-ко-многим, lightbox, стрелки, Esc, изменение связей и метаданных",
+      "Архивирование и восстановление без удаления файла",
+      "Глобальный поиск и клавиатурное сокращение /",
+      "Переключатель темы и сохранение предпочтения",
+      "Адаптивность 390/768px: 7 экранов без overflow; мобильная навигация",
+      "Нет необработанных JavaScript-ошибок и ошибок консоли в пройденных сценариях"
+    ],
+    "javascript_errors": [],
+    "browser": "Playwright Chromium",
+    "base_url": "http://127.0.0.1:8001"
+  },
+  "journal_browser": {
+    "browser": "Playwright Chromium",
+    "disposable_base": "http://127.0.0.1:8001",
+    "checks": [
+      "Нативная POST-форма создаёт сводку с датой, причиной и основанием",
+      "По умолчанию отобранные сводки; категория + диапазон дат + поиск дают одну запись",
+      "Уточнение создаётся отдельно и связано с исходной неизменённой записью",
+      "Сохранение документа → автоматическая операция с введённым контекстом; не сводка",
+      "JSON API сохранения схемы передаёт основание в общий реестр",
+      "Changelog, форма, аудит, запись: 390/768/1440px без overflow",
+      "Клавиатура: skip-link → main, ввод и Enter фильтра",
+      "Чтение и GET-фильтрация Changelog без JavaScript"
+    ],
+    "javascript_errors": []
+  },
+  "not_verified": [
+    "Firefox/Safari/реальные мобильные устройства",
+    "Полевые CWV / Lighthouse / полный WCAG",
+    "Игровой плейтест, движок и сетевой протокол игры",
+    "Автоматический аудит внешних SQL/Markdown-правок; защита журнала от владельца ПК"
+  ],
+  "not_implemented": [
+    "Редактор E-B (только подход для последующего согласования)",
+    "D01–D04, новые игровые правила и арты"
+  ],
+  "approval_wording_correction_entry_id": 11,
+  "readonly_main_browser": {
+    "views": [
+      {
+        "width": 390,
+        "path": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "path": "/changelog",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "path": "/audit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "path": "/changelog/entries/8",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "path": "/changelog/entries/11",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "path": "/changelog/new",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "path": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "path": "/changelog",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "path": "/audit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "path": "/changelog/entries/8",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "path": "/changelog/entries/11",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "path": "/changelog/new",
+        "status": 200,
+        "overflow": false
+      }
+    ],
+    "javascript_errors": []
+  },
+  "all_document_entity_routes": {
+    "documents_200": 69,
+    "entities_200": 195,
+    "research": 404
+  },
+  "package_validation": {
+    "files": 148,
+    "zip_integrity": "ok",
+    "no_duplicate_paths": true,
+    "no_session_key_or_caches": true,
+    "extracted_pytest_passed": 53,
+    "extracted_pytest_seconds": 22.82
+  }
+}
