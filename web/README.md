@@ -1,6 +1,6 @@
 # MATERZERO Studio
 
-**Рабочая локальная среда для GDD 0.2.1 · legacy 2.5 · Studio 0.1.0 · Schema 2**
+**Рабочая локальная среда для GDD 0.2.2 · legacy 2.5 · Studio 0.1.0 · Schema 2**
 
 Python + Markdown + SQLite. Без Node.js, облачного аккаунта, платных API и обязательного подключения к интернету во время работы.
 

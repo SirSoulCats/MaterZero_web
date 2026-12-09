@@ -10,7 +10,7 @@
 
 | Метка | Значение | Где зафиксировано |
 |---|---|---|
-| GDD | `0.2.1` | `web/studio/storage.py` → `GDD_VERSION`; `meta.gdd_version` в SQLite; переходы: 0.1.0 → 0.2.0 — 2026-12-03 (MINOR: gp-12), 0.2.0 → 0.2.1 — 2026-12-09 (PATCH: механика Q1–Q5) |
+| GDD | `0.2.2` | `web/studio/storage.py` → `GDD_VERSION`; `meta.gdd_version` в SQLite; переходы: 0.1.0 → 0.2.0 — 2026-12-03 (MINOR: gp-12), 0.2.0 → 0.2.1 — 2026-12-09 (PATCH: механика Q1–Q5), 0.2.1 → 0.2.2 — 2026-12-09 (PATCH: числа столпов) |
 | Legacy-источники | `2.5` | `OLD GDD/`, `web/originals/` |
 | Studio (приложение) | `0.1.0` | `web/studio/storage.py` → `APP_VERSION` |
 | Schema SQLite | `2` | `web/studio/storage.py` → `SCHEMA_VERSION` |
@@ -94,6 +94,8 @@
 **Регистрация gp-12 и переход GDD 0.2.0 (сессия GDD 2026-12-03):** файл `web/content/gp-12.md` в Git есть; строка в `documents`, запись J-A, `meta.gdd_version` = `0.2.0` и строка `gdd_versions` выполняются на живой инстанции шагами из описания PR с gp-12 (клон не содержит SQLite).
 
 **Переход GDD 0.2.0 → 0.2.1 (механическая сессия 2026-12-09):** новых документов нет; `meta.gdd_version`, запись J-A и строка `gdd_versions` — шагами из описания механического PR на живой инстанции.
+
+**Переход GDD 0.2.1 → 0.2.2 (сессия чисел 2026-12-09):** секция «Числа столпов» в `gp-12`; `meta.gdd_version`, запись J-A и строка `gdd_versions` — шагами из описания PR с числами столпов.
 
 ---
 
