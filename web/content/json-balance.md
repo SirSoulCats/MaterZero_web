@@ -52,7 +52,7 @@
 - **military_container**: 50-100 Ж
 - **enemies**: 10-20 Ж
 - **total_no_contract**: 150-270 Ж
-- **contract**: +100 Ж
+- **contract**: +100 Ж (T1; T2 +200, T3 +500 — тирная шкала, см. reference_missions)
 - **total_with_contract**: 250-370 Ж
 
 ### expenses_per_raid
