@@ -284,6 +284,17 @@ def create_app(root=None,testing=False):
     def media(filename):
         if not re.fullmatch(r'[a-f0-9]{64}(\.thumb)?\.webp',filename):abort(404)
         return send_from_directory(root/'media',filename,max_age=86400)
+    # MWG: статический мост этапа 1 (docs/PLAN_spatial_lab.md) — нативный send_from_directory,
+    # без фреймворков/CDN; CSP — заголовок из 3D_blocking/server.py.
+    LAB=code.parent/'3D_blocking'
+    @app.get('/lab/')
+    @app.get('/lab/<path:path>')
+    def spatial_lab(path='index.html'):
+        target=(LAB/path).resolve()
+        if not target.is_relative_to(LAB.resolve()) or not target.is_file():abort(404)
+        resp=send_from_directory(LAB,path,max_age=0)
+        resp.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+        return resp
     @app.get('/art/<id>/original')
     def art_original(id):
         with db() as c:a=c.execute('SELECT * FROM assets WHERE id=?',(id,)).fetchone()
