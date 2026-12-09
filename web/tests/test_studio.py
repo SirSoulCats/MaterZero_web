@@ -219,3 +219,14 @@ def test_removed_research_section_is_not_public(env):
         assert 'href="/research"' not in page.text
         assert 'Методология и источники' not in page.text
     assert not (ROOT/'templates/research.html').exists()
+
+
+def test_spatial_lab_route(env):
+    # Этап 1 плана интеграции Spatial Lab (docs/PLAN_spatial_lab.md): статический мост /lab/.
+    _, app, client, _ = env
+    page = client.get('/lab/')
+    assert page.status_code == 200 and b'Spatial Lab' in page.data
+    assert page.headers.get('Content-Security-Policy')
+    assert client.get('/lab/app.js').status_code == 200
+    assert client.get('/lab/geometry.js').status_code == 200
+    assert client.get('/lab/missing.js').status_code == 404
