@@ -106,7 +106,7 @@ def test_new_document_and_export(env):
     exported=c.get('/export/markdown');assert exported.status_code==200
     assert 'Сохранить полностью' in exported.data.decode()
     assert 'Нуль-Клинок' in exported.data.decode()
-    with connect(root) as db:assert db.execute("select value from meta where key='gdd_version'").fetchone()[0]=='0.1.0'
+    with connect(root) as db:assert db.execute("select value from meta where key='gdd_version'").fetchone()[0]=='0.2.0'
 
 def test_gallery_many_to_many_and_dedupe(env):
     root,app,c,t=env;ids=[uid('enemy','Глухарь'),uid('location','Прометей')]

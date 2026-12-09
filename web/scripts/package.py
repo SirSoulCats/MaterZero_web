@@ -28,5 +28,5 @@ def package(destination):
     return destination
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',default=str(ROOT.parent/'MATERZERO_Studio_GDD_0.1.0.zip'))
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',default=str(ROOT.parent/'MATERZERO_Studio_GDD_0.2.0.zip'))
     args=parser.parse_args();package(args.output)
