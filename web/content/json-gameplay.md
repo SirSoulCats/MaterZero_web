@@ -60,10 +60,11 @@
 
 ## cascade
 
+- **start**: 0
 - **scale_max**: 100
 - **strike_at**: 100
 - **reset_to**: 30
-### growth_per_minute
+### growth_per_minute (T0–T3 — тир миссии)
 
 - **T0**: 1.0
 - **T1**: 1.4

@@ -10,7 +10,7 @@
 
 | Метка | Значение | Где зафиксировано |
 |---|---|---|
-| GDD | `0.2.0` | `web/studio/storage.py` → `GDD_VERSION`; `meta.gdd_version` в SQLite; переход 0.1.0 → 0.2.0 — 2026-12-03 (MINOR: раздел gp-12) |
+| GDD | `0.2.1` | `web/studio/storage.py` → `GDD_VERSION`; `meta.gdd_version` в SQLite; переходы: 0.1.0 → 0.2.0 — 2026-12-03 (MINOR: gp-12), 0.2.0 → 0.2.1 — 2026-12-09 (PATCH: механика Q1–Q5) |
 | Legacy-источники | `2.5` | `OLD GDD/`, `web/originals/` |
 | Studio (приложение) | `0.1.0` | `web/studio/storage.py` → `APP_VERSION` |
 | Schema SQLite | `2` | `web/studio/storage.py` → `SCHEMA_VERSION` |
@@ -92,6 +92,8 @@
 **Историческая оговорка:** `web/BACKUP.json` содержит метку собранного снимка `{"schema": 2, "gdd": "0.1.0", "app": "0.1.0", "created": "2026-12-02T21:56:55+00:00"}` — сам ZIP-backup в репозиторий не включён.
 
 **Регистрация gp-12 и переход GDD 0.2.0 (сессия GDD 2026-12-03):** файл `web/content/gp-12.md` в Git есть; строка в `documents`, запись J-A, `meta.gdd_version` = `0.2.0` и строка `gdd_versions` выполняются на живой инстанции шагами из описания PR с gp-12 (клон не содержит SQLite).
+
+**Переход GDD 0.2.0 → 0.2.1 (механическая сессия 2026-12-09):** новых документов нет; `meta.gdd_version`, запись J-A и строка `gdd_versions` — шагами из описания механического PR на живой инстанции.
 
 ---
 
