@@ -40,11 +40,11 @@ def test_changelog_routes_and_version_export(env):
     root, app, c, t = env
     for path in ['/changelog','/changelog/new','/audit','/export/changelog']:
         assert c.get(path).status_code == 200
-    assert 'GDD 0.3.0' in c.get('/').text
+    assert 'GDD 0.4.0' in c.get('/').text
     export=c.get('/export/markdown')
-    assert 'v0.3.0.md' in export.headers['Content-Disposition']
-    assert export.data.decode().startswith('# MATERZERO — GDD v0.3.0')
-    assert 'v0.3.0.zip' in c.get('/export/backup').headers['Content-Disposition']
+    assert 'v0.4.0.md' in export.headers['Content-Disposition']
+    assert export.data.decode().startswith('# MATERZERO — GDD v0.4.0')
+    assert 'v0.4.0.zip' in c.get('/export/backup').headers['Content-Disposition']
     assert 'legacy' in c.get('/changelog').text.lower()
     assert 'href="/research"' not in c.get('/changelog').text
 
@@ -57,7 +57,7 @@ def test_manual_entry_and_shared_audit(env):
     assert 'Проверка записи баланса' in c.get('/audit').text
     with connect(root) as db:
         row=db.execute('select * from change_entries order by id desc limit 1').fetchone()
-        assert row['category']=='Баланс' and row['version']=='0.3.0'
+        assert row['category']=='Баланс' and row['version']=='0.4.0'
         assert row['occurred_on']=='2026-12-01' and row['event_id'] is not None
         assert not row['needs_context']
         assert db.execute('select action from events where id=?',(row['event_id'],)).fetchone()[0]==row['summary']
@@ -67,7 +67,7 @@ def test_filters_category_date_text_and_version(env):
     root, app, c, t=env
     manual(c,t)
     manual(c,t,summary='Добавлена тестовая карточка',category='Добавлено',occurred_on='2026-11-20')
-    page=c.get('/changelog?category='+__import__('urllib.parse',fromlist=['quote']).quote('Баланс')+'&from=2026-12-01&to=2026-12-01&q=АПТЕЧКИ&version=0.3.0')
+    page=c.get('/changelog?category='+__import__('urllib.parse',fromlist=['quote']).quote('Баланс')+'&from=2026-12-01&to=2026-12-01&q=АПТЕЧКИ&version=0.4.0')
     assert page.status_code==200
     assert 'Уточнена цена аптечки' in page.text
     assert 'Добавлена тестовая карточка' not in page.text
