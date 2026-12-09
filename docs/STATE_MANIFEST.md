@@ -10,7 +10,7 @@
 
 | Метка | Значение | Где зафиксировано |
 |---|---|---|
-| GDD | `0.1.0` | `web/studio/storage.py` → `GDD_VERSION`; `meta.gdd_version` в SQLite |
+| GDD | `0.2.0` | `web/studio/storage.py` → `GDD_VERSION`; `meta.gdd_version` в SQLite; переход 0.1.0 → 0.2.0 — 2026-12-03 (MINOR: раздел gp-12) |
 | Legacy-источники | `2.5` | `OLD GDD/`, `web/originals/` |
 | Studio (приложение) | `0.1.0` | `web/studio/storage.py` → `APP_VERSION` |
 | Schema SQLite | `2` | `web/studio/storage.py` → `SCHEMA_VERSION` |
@@ -24,7 +24,7 @@
 
 | Объект | Количество |
 |---|---:|
-| Документы GDD (`web/content/*.md`) | 67 |
+| Документы GDD (`web/content/*.md`) | 68 |
 | Объекты реестра (сущности) | 195 |
 | — угрозы / враги | 45 |
 | — оружие | 40 |
@@ -39,11 +39,11 @@
 | Демо-изображения (не в Git) | 3 |
 | Записи журнала J-A (`change_entries`) | 12 |
 | Boards (схемы локаций, не в Git) | 11 |
-| Unit-тесты Studio (pytest, исторический прогон) | 53 |
+| Unit-тесты Studio (pytest, прогон в клоне) | 53 |
 | Unit-тесты Spatial Lab (`node --test`) | 29 |
 | Browser-группы Spatial Lab 02 | 16 + 14 прежних + 11 axes |
 
-Фактическое содержимое `web/content/` в клоне: **67 файлов `.md`** — сверено 2026-12-03.
+Фактическое содержимое `web/content/` в клоне: **68 файлов `.md`** — сверено 2026-12-03 (67 мигрированных + `gp-12`).
 
 ---
 
@@ -90,6 +90,8 @@
 ⚠️ Свежий `migrate()` после клонирования ≠ восстановление проекта: история J-A, одобрение V-A и медиа не восстанавливаются миграцией. `scripts/approve_governance.py` не запускать как bootstrap.
 
 **Историческая оговорка:** `web/BACKUP.json` содержит метку собранного снимка `{"schema": 2, "gdd": "0.1.0", "app": "0.1.0", "created": "2026-12-02T21:56:55+00:00"}` — сам ZIP-backup в репозиторий не включён.
+
+**Регистрация gp-12 и переход GDD 0.2.0 (сессия GDD 2026-12-03):** файл `web/content/gp-12.md` в Git есть; строка в `documents`, запись J-A, `meta.gdd_version` = `0.2.0` и строка `gdd_versions` выполняются на живой инстанции шагами из описания PR с gp-12 (клон не содержит SQLite).
 
 ---
 
