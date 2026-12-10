@@ -13,7 +13,7 @@ from . import journal
 
 APP_VERSION = '0.1.0'
 SCHEMA_VERSION = 2
-GDD_VERSION = '0.5.0'
+GDD_VERSION = '0.6.0'
 KINDS = {'enemy':'Бестиарий','weapon':'Оружие','character':'Персонажи','location':'Локации','attachment':'Модули','medicine':'Медицина','artifact':'Артефакты','component':'Компоненты','perk':'Перки','anomaly':'Аномалии','custom':'Другое'}
 
 def now(): return datetime.now(timezone.utc).isoformat(timespec='microseconds')
