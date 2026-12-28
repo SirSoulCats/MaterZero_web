@@ -253,3 +253,54 @@ def test_clone_migrate_package_and_restore(tmp_path, monkeypatch):
     with connect(dest) as db:
         assert db.execute('select count(*) from documents').fetchone()[0] == 67
         assert db.execute('select count(*) from entities').fetchone()[0] == 195
+
+
+def test_planner_p0_layers_types_and_ue_export(env):
+    """PLAN_2D_PLANNER P0: слои/атрибуты/виды связей, legacy-alias danger/exit, GET + Export → UE5.9."""
+    root, app, c, t = env
+    loc = uid('location', 'Прометей')
+    headers = {'X-CSRF-Token': t}
+    board = {
+        'scale_cm_per_px': 10,
+        'nodes': [
+            {'id': 'e1', 'label': 'Вход', 'type': 'entry', 'x': 10, 'y': 100, 'layer': 'Surface'},
+            {'id': 't1', 'label': 'Угроза', 'type': 'danger', 'x': 200, 'y': 100, 'layer': 'Surface'},
+            {'id': 'g1', 'label': 'Цель', 'type': 'goal', 'x': 400, 'y': 100, 'layer': 'Surface'},
+            {'id': 'x1', 'label': 'Эвакуация', 'type': 'exit', 'x': 600, 'y': 100, 'layer': 'Surface'},
+            {'id': 'a1', 'label': 'Якорь', 'type': 'anchor', 'x': 220, 'y': 150, 'layer': 'Underground', 'z': -1, 'area_m2': 25},
+            {'id': 'l1', 'label': 'Лут', 'type': 'loot', 'x': 400, 'y': 300, 'layer': 'Spawn', 'requires': 'filter'},
+        ],
+        'edges': [
+            {'from': 'e1', 'to': 't1', 'kind': 'primary', 'requires': 'none'},
+            {'from': 't1', 'to': 'g1'},
+            {'from': 'g1', 'to': 'x1', 'kind': 'primary'},
+            {'from': 'e1', 'to': 'g1', 'kind': 'secondary'},
+            {'from': 'g1', 'to': 'l1', 'kind': 'conditional', 'requires': 'zenit'},
+        ],
+    }
+    r = c.post('/api/boards/' + loc, json={'revision': 0, 'board': board}, headers=headers)
+    assert r.status_code == 200 and r.json['revision'] == 1
+    saved = c.get('/api/boards/' + loc).json
+    assert saved['revision'] == 1 and saved['board']['scale_cm_per_px'] == 10
+    types = {n['id']: n['type'] for n in saved['board']['nodes']}
+    assert types['t1'] == 'threat' and types['x1'] == 'extraction'
+    anchor = next(n for n in saved['board']['nodes'] if n['id'] == 'a1')
+    assert anchor['layer'] == 'Underground' and anchor['z'] == -1 and anchor['area_m2'] == 25
+    kinds = {(e['from'], e['to']): (e['kind'], e['requires']) for e in saved['board']['edges']}
+    assert kinds[('g1', 'l1')] == ('conditional', 'zenit')
+    assert kinds[('t1', 'g1')] == ('primary', 'none')
+    bad = json.loads(json.dumps(board)); bad['edges'].append({'from': 'e1', 'to': 'l1', 'kind': 'conditional', 'requires': 'none'})
+    assert c.post('/api/boards/' + loc, json={'revision': 1, 'board': bad}, headers=headers).status_code == 400
+    bad2 = json.loads(json.dumps(board)); bad2['nodes'][0]['layer'] = 'Space'
+    assert c.post('/api/boards/' + loc, json={'revision': 1, 'board': bad2}, headers=headers).status_code == 400
+    r = c.post('/api/boards/' + loc + '/export', json={}, headers=headers)
+    assert r.status_code == 200 and r.json['schema'] == 2
+    assert {'nodes.csv', 'edges.csv', 'pcg_points.csv', 'nav_hints.csv', 'wp_grid.json', 'datalayers.json'} <= set(r.json['files'])
+    outdir = root / 'exports' / loc
+    schema2 = json.loads((outdir / f'{loc}.schema2.json').read_text())
+    assert schema2['schema'] == 2 and schema2['data_layers']['Nav'] == 'DL_NavHints'
+    assert next(n for n in schema2['nodes'] if n['id'] == 'e1')['x_m'] == 1.0
+    pcg = (outdir / 'pcg_points.csv').read_text()
+    assert 'l1' in pcg and 'e1' not in pcg
+    wp = json.loads((outdir / 'wp_grid.json').read_text())
+    assert wp['cell_size_m'] == 64 and wp['cells']
