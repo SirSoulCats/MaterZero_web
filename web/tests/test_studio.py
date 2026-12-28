@@ -230,3 +230,26 @@ def test_spatial_lab_route(env):
     assert client.get('/lab/app.js').status_code == 200
     assert client.get('/lab/geometry.js').status_code == 200
     assert client.get('/lab/missing.js').status_code == 404
+
+
+def test_clone_migrate_package_and_restore(tmp_path, monkeypatch):
+    """Клон с нуля на копии: миграция -> package.py (hotfix) -> storage-backup -> restore в новую папку."""
+    from scripts import package as package_module
+    ws = tmp_path / 'clone'
+    shutil.copytree(ROOT, ws, ignore=shutil.ignore_patterns('.venv', '__pycache__', '.pytest_cache', 'data', 'media', '*.zip'))
+    migrate(ws)
+    monkeypatch.setattr(package_module, 'ROOT', ws)
+    out = tmp_path / 'delivery.zip'
+    package_module.package(out)
+    with zipfile.ZipFile(out) as z:
+        names = z.namelist()
+        assert 'MaterZero_Studio/BACKUP.json' in names
+        assert 'MaterZero_Studio/data/studio.sqlite' in names
+        assert 'MaterZero_Studio/MaterZero_GDD_v0.1.0.md' in names  # снимок старой версии: сборка не падает
+        assert json.loads(z.read('MaterZero_Studio/BACKUP.json'))['schema'] == 2
+    raw = tmp_path / 'storage-backup.zip'
+    raw.write_bytes(backup(ws).getvalue())
+    dest = restore(raw, tmp_path / 'restored')
+    with connect(dest) as db:
+        assert db.execute('select count(*) from documents').fetchone()[0] == 67
+        assert db.execute('select count(*) from entities').fetchone()[0] == 195
