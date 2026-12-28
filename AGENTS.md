@@ -25,7 +25,7 @@ MATERZERO — тактический кооперативный хоррор-э�
 ```bash
 cd web
 python -m pip install -r requirements.txt   # первичная настройка
-python studio/app.py                         # Studio на http://localhost:8000
+python run.py                                # Studio на http://127.0.0.1:8000
 pytest -q                                    # тесты Studio
 ```
 
@@ -37,11 +37,11 @@ npm install                                   # первичная настро�
 npm test                                     # node --test
 ```
 
-Сборка/备份:
+Сборка/backup (справочник запускается из `web/`):
 
 ```bash
-cd MaterZero_web
-python scripts/package.py                    # пакет + backup
+cd web
+python scripts/package.py                    # пакет + backup (ZIP)
 ```
 
 ## 4. Что можно и нельзя (границы)

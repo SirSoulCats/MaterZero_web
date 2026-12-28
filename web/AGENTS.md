@@ -23,7 +23,7 @@ Frontend: **Modern Web Guidance 1.0**, zero-dependency (без CDN, веб-шр�
 ```bash
 cd web
 python -m pip install -r requirements.txt
-python studio/app.py                 # Studio на http://localhost:8000
+python run.py                       # Studio на http://127.0.0.1:8000
 pytest -q                            # тесты Studio
 ```
 
