@@ -25,8 +25,14 @@ def test_withdrawn_discussion_absent_from_site_search_and_export(tmp_path):
     for id in WITHDRAWN:
         assert not (ROOT / 'content' / f'{id}.md').exists()
     from studio.storage import connect
-    with connect(ROOT) as db:
+    # [hotfix] Живая БД в Git не входит: в чистом клоне проверяем доставленный
+    # контент выше и временную миграцию ниже, а не падаем на отсутствующем файле.
+    with connect(root) as db:
         assert db.execute("SELECT count(*) FROM documents WHERE id IN (?,?)",WITHDRAWN).fetchone()[0] == 0
+    live_db = ROOT / 'data' / 'studio.sqlite'
+    if live_db.is_file():
+        with connect(ROOT) as db:
+            assert db.execute("SELECT count(*) FROM documents WHERE id IN (?,?)",WITHDRAWN).fetchone()[0] == 0
     c = create_app(root, testing=True).test_client()
     for id in WITHDRAWN:
         assert c.get(f'/documents/{id}').status_code == 404

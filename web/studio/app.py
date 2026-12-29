@@ -1,3 +1,4 @@
+import csv
 import io
 import json
 import os
@@ -310,6 +311,65 @@ def create_app(root=None,testing=False):
             b=c.execute('SELECT * FROM boards WHERE entity_id=?',(selected,)).fetchone()
             history=c.execute('SELECT id,created FROM board_history WHERE entity_id=? ORDER BY id DESC LIMIT 50',(selected,)).fetchall()
         return render_template('locations.html',entities=es,entity=e,history=history,board=dict(b) if b else {'payload':'{"nodes":[],"edges":[]}','revision':0})
+    # 2D-планировщик (PLAN_2D_PLANNER §3-§7, фаза P0): модель в payload-JSON boards;
+    # лимиты 200/500 сохранены до замера производительности (см. AUDIT_REPORT_v1 §8).
+    BOARD_NODE_TYPES={'entry','goal','extraction','threat','loot','anomaly','anchor','cover','npc','note'}
+    BOARD_TYPE_ALIASES={'danger':'threat','exit':'extraction'}
+    BOARD_LAYERS=['Surface','Underground','Iznanka','Spawn','Nav','Meta']
+    BOARD_REQUIRES={'none','key','zenit','filter'}
+    BOARD_EDGE_KINDS={'primary','secondary','conditional'}
+    BOARD_DATA_LAYERS={'Surface':'DL_Surface','Underground':'DL_Underground','Iznanka':'DL_Iznanka','Spawn':'DL_Spawn','Nav':'DL_NavHints','Meta':None}
+    def _board_number(value,field):
+        if isinstance(value,bool) or not isinstance(value,(int,float)):raise ValueError(f'Поле «{field}» должно быть числом.')
+        return value
+    def normalize_board(b):
+        if not isinstance(b,dict):raise ValueError('Схема должна быть объектом.')
+        nodes=b.get('nodes');edges=b.get('edges')
+        if not isinstance(nodes,list) or not isinstance(edges,list) or len(nodes)>200 or len(edges)>500:raise ValueError('Лимит: 200 узлов и 500 связей.')
+        scale=_board_number(b.get('scale_cm_per_px',10),'scale_cm_per_px')
+        if not 1<=scale<=100:raise ValueError('Масштаб: 1–100 см/пиксель.')
+        scale=int(scale) if float(scale).is_integer() else scale
+        normalized_nodes=[];ids=[]
+        for n in nodes:
+            if not isinstance(n,dict) or not isinstance(n.get('id'),str) or not n['id'] or len(n['id'])>100 or n['id'] in ids:raise ValueError('Некорректный ID узла.')
+            ids.append(n['id'])
+            if not isinstance(n.get('label'),str) or not 1<=len(n['label'])<=120:raise ValueError('Название узла: 1–120 символов.')
+            node_type=BOARD_TYPE_ALIASES.get(n.get('type'),n.get('type'))
+            if node_type not in BOARD_NODE_TYPES:raise ValueError('Неизвестный тип узла.')
+            for axis,maxval in [('x',1040),('y',700)]:
+                val=_board_number(n.get(axis),axis)
+                if not 0<=val<=maxval:raise ValueError('Координаты за границей схемы.')
+            layer=n.get('layer','Surface')
+            if layer not in BOARD_LAYERS:raise ValueError('Неизвестный слой узла.')
+            z=_board_number(n.get('z',0),'z')
+            if not -10<=z<=100:raise ValueError('Этаж (z): от −10 до 100.')
+            area=n.get('area_m2')
+            if area is not None:
+                area=_board_number(area,'area_m2')
+                if not 0<=area<=1000000:raise ValueError('Площадь зоны: от 0 до 1000000 м².')
+            requires=n.get('requires','none')
+            if requires not in BOARD_REQUIRES:raise ValueError('Неизвестное требование узла.')
+            normalized_nodes.append({'id':n['id'],'label':n['label'],'type':node_type,'x':n['x'],'y':n['y'],'layer':layer,'z':z,'area_m2':area,'requires':requires})
+        normalized_edges=[];seen_pairs=set()
+        for edge in edges:
+            if not isinstance(edge,dict) or edge.get('from') not in ids or edge.get('to') not in ids or edge['from']==edge['to']:raise ValueError('Связь с несуществующим узлом.')
+            pair=frozenset((edge['from'],edge['to']))
+            if pair in seen_pairs:raise ValueError('Дублирующаяся связь между узлами.')
+            seen_pairs.add(pair)
+            kind=edge.get('kind','primary')
+            if kind not in BOARD_EDGE_KINDS:raise ValueError('Неизвестный тип связи.')
+            requires=edge.get('requires','none')
+            if requires not in BOARD_REQUIRES:raise ValueError('Неизвестное требование связи.')
+            if kind=='conditional' and requires=='none':raise ValueError('Для условной связи укажите требование: ключ, ЗЕНИТ или фильтр.')
+            normalized_edges.append({'from':edge['from'],'to':edge['to'],'kind':kind,'requires':requires if kind=='conditional' else 'none'})
+        return {'nodes':normalized_nodes,'edges':normalized_edges,'scale_cm_per_px':scale}
+    @app.get('/api/boards/<id>')
+    def board_get(id):
+        e=get_entity(id)
+        if e['kind']!='location':abort(404)
+        with db() as c:b=c.execute('SELECT * FROM boards WHERE entity_id=?',(id,)).fetchone()
+        if not b:return jsonify(revision=0,board={'nodes':[],'edges':[],'scale_cm_per_px':10})
+        return jsonify(revision=b['revision'],board=json.loads(b['payload']))
     @app.get('/api/boards/<id>/history/<int:revision>')
     def board_revision(id,revision):
         with db() as c: r=c.execute('SELECT payload FROM board_history WHERE entity_id=? AND id=?',(id,revision)).fetchone()
@@ -319,20 +379,8 @@ def create_app(root=None,testing=False):
     def board_save(id):
         e=get_entity(id)
         if e['kind']!='location':raise ValueError('Схема доступна для локаций.')
-        p=request.get_json();b=p.get('board',{});nodes=b.get('nodes');edges=b.get('edges')
-        if not isinstance(nodes,list) or not isinstance(edges,list) or len(nodes)>200 or len(edges)>500:raise ValueError('Лимит: 200 узлов и 500 связей.')
-        ids=[]
-        for n in nodes:
-            if not isinstance(n,dict) or not isinstance(n.get('id'),str) or len(n['id'])>100 or n['id'] in ids:raise ValueError('Некорректный ID узла.')
-            ids.append(n['id'])
-            if not isinstance(n.get('label'),str) or not 1<=len(n['label'])<=120:raise ValueError('Название узла: 1–120 символов.')
-            if n.get('type') not in ['entry','goal','danger','loot','exit','note']:raise ValueError('Неизвестный тип узла.')
-            for axis,maxval in [('x',1040),('y',700)]:
-                val=n.get(axis)
-                if not isinstance(val,(int,float)) or not 0<=val<=maxval:raise ValueError('Координаты за границей схемы.')
-        for edge in edges:
-            if not isinstance(edge,dict) or edge.get('from') not in ids or edge.get('to') not in ids or edge['from']==edge['to']:raise ValueError('Связь с несуществующим узлом.')
-        payload=json.dumps({'nodes':nodes,'edges':edges},ensure_ascii=False)
+        p=request.get_json();board=normalize_board(p.get('board',{}))
+        payload=json.dumps(board,ensure_ascii=False)
         with FileLock(str(root/'data/write.lock')),db() as c:
             old=c.execute('SELECT * FROM boards WHERE entity_id=?',(id,)).fetchone();rev=old['revision'] if old else 0
             if p.get('revision')!=rev:raise Conflict('Схема изменилась в другом окне. Экспортируйте свой JSON перед обновлением.')
@@ -340,6 +388,40 @@ def create_app(root=None,testing=False):
             c.execute('INSERT INTO boards VALUES (?,?,?,?) ON CONFLICT(entity_id) DO UPDATE SET payload=excluded.payload,revision=excluded.revision,updated=excluded.updated',(id,payload,rev+1,now()))
             event(c,'Схема сохранена',e['name'],target_url='/locations?id='+id)
         return jsonify(revision=rev+1)
+    @app.post('/api/boards/<id>/export')
+    def board_export(id):
+        # Экспорт в UE5.9-форматы (PLAN_2D_PLANNER §7): файлы в exports/<entity>/ рабочего пространства.
+        e=get_entity(id)
+        if e['kind']!='location':raise ValueError('Схема доступна для локаций.')
+        with db() as c:b=c.execute('SELECT * FROM boards WHERE entity_id=?',(id,)).fetchone()
+        if not b:raise ValueError('Сначала сохраните схему, затем экспортируйте её.')
+        board=normalize_board(json.loads(b['payload']));scale=float(board['scale_cm_per_px'])
+        meters=lambda v:round(v*scale/100,3);centimeters=lambda v:round(v*scale)
+        schema2={'schema':2,'entity':id,'revision':b['revision'],'scale_cm_per_px':board['scale_cm_per_px'],'layers':BOARD_LAYERS,'data_layers':BOARD_DATA_LAYERS,
+                 'nodes':[dict(n,x_m=meters(n['x']),y_m=meters(n['y']),x_cm=centimeters(n['x']),y_cm=centimeters(n['y'])) for n in board['nodes']],'edges':board['edges']}
+        def csv_text(fieldnames,rows):
+            stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=fieldnames);writer.writeheader()
+            for row in rows:writer.writerow(row)
+            return stream.getvalue()
+        if board['nodes']:
+            min_x=min(meters(n['x']) for n in board['nodes']);max_x=max(meters(n['x']) for n in board['nodes'])
+            min_y=min(meters(n['y']) for n in board['nodes']);max_y=max(meters(n['y']) for n in board['nodes'])
+            cell=64;cells=[{'cell_x':cx,'cell_y':cy} for cx in range(int(min_x//cell),int(max_x//cell)+1) for cy in range(int(min_y//cell),int(max_y//cell)+1)]
+        else:min_x=max_x=min_y=max_y=0;cells=[]
+        wp_grid={'cell_size_m':64,'bbox_m':{'min_x':min_x,'max_x':max_x,'min_y':min_y,'max_y':max_y},'cells':cells}
+        datalayers={layer:{'data_layer':BOARD_DATA_LAYERS[layer],'nodes':sum(1 for n in board['nodes'] if n['layer']==layer)} for layer in BOARD_LAYERS}
+        files={
+            f'{id}.schema2.json':json.dumps(schema2,ensure_ascii=False,indent=2),
+            'nodes.csv':csv_text(['id','label','type','layer','x_m','y_m','z','area_m2','requires'],[{'id':n['id'],'label':n['label'],'type':n['type'],'layer':n['layer'],'x_m':meters(n['x']),'y_m':meters(n['y']),'z':n['z'],'area_m2':'' if n['area_m2'] is None else n['area_m2'],'requires':n['requires']} for n in board['nodes']]),
+            'edges.csv':csv_text(['from','to','kind','requires'],board['edges']),
+            'pcg_points.csv':csv_text(['id','type','x_cm','y_cm','z'],[{'id':n['id'],'type':n['type'],'x_cm':centimeters(n['x']),'y_cm':centimeters(n['y']),'z':n['z']} for n in board['nodes'] if n['layer']=='Spawn']),
+            'nav_hints.csv':csv_text(['from','to','kind'],[{'from':edge['from'],'to':edge['to'],'kind':edge['kind']} for edge in board['edges'] if edge['kind'] in ('primary','secondary')]),
+            'wp_grid.json':json.dumps(wp_grid,ensure_ascii=False,indent=2),
+            'datalayers.json':json.dumps(datalayers,ensure_ascii=False,indent=2),
+        }
+        outdir=root/'exports'/id;outdir.mkdir(parents=True,exist_ok=True)
+        for filename,text in files.items():atomic(outdir/filename,text)
+        return jsonify(revision=b['revision'],schema=2,directory=f'exports/{id}',files=sorted(files))
     @app.get('/search')
     def search():
         q=request.args.get('q','').strip()[:200];results=[]
