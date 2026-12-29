@@ -1,0 +1,10 @@
+# UE generated folders — never commit (PLAN_UE59_SCAFFOLD §3)
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+*.sln
+*.vcxproj*
+*.xcworkspace/

@@ -1,0 +1,20 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9.0",
+	"Category": "",
+	"Description": "MATERZERO UE5.9 scaffold skeleton per docs/PLAN_UE59_SCAFFOLD.md (structure approved by owner 2026-12-29). Not compiled in authoring sandbox: UE5.9 unavailable there.",
+	"Modules": [
+		{
+			"Name": "MaterZero",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [ "Engine" ]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "OnlineSubsystemEOS",
+			"Enabled": true
+		}
+	]
+}
