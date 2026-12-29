@@ -106,7 +106,7 @@ def test_new_document_and_export(env):
     exported=c.get('/export/markdown');assert exported.status_code==200
     assert 'Сохранить полностью' in exported.data.decode()
     assert 'Нуль-Клинок' in exported.data.decode()
-    with connect(root) as db:assert db.execute("select value from meta where key='gdd_version'").fetchone()[0]=='0.7.2'
+    with connect(root) as db:assert db.execute("select value from meta where key='gdd_version'").fetchone()[0]=='0.8.0'
 
 def test_gallery_many_to_many_and_dedupe(env):
     root,app,c,t=env;ids=[uid('enemy','Глухарь'),uid('location','Прометей')]
@@ -281,7 +281,7 @@ def test_planner_p0_layers_types_and_ue_export(env):
     r = c.post('/api/boards/' + loc, json={'revision': 0, 'board': board}, headers=headers)
     assert r.status_code == 200 and r.json['revision'] == 1
     saved = c.get('/api/boards/' + loc).json
-    assert saved['revision'] == 1 and saved['board']['scale_cm_per_px'] == 10
+    assert saved['revision'] == 1 and saved['board']['scale_cm_per_px'] == 10 and saved['board']['schema'] == 2
     types = {n['id']: n['type'] for n in saved['board']['nodes']}
     assert types['t1'] == 'threat' and types['x1'] == 'extraction'
     anchor = next(n for n in saved['board']['nodes'] if n['id'] == 'a1')
@@ -304,3 +304,19 @@ def test_planner_p0_layers_types_and_ue_export(env):
     assert 'l1' in pcg and 'e1' not in pcg
     wp = json.loads((outdir / 'wp_grid.json').read_text())
     assert wp['cell_size_m'] == 64 and wp['cells']
+
+
+def test_restore_accepts_package_zip(tmp_path, monkeypatch):
+    """restore.py принимает package-ZIP: префикс срезается, код пропускается, данные восстанавливаются."""
+    from scripts import package as package_module
+    ws = tmp_path / 'clone'
+    shutil.copytree(ROOT, ws, ignore=shutil.ignore_patterns('.venv', '__pycache__', '.pytest_cache', 'data', 'media', 'exports', '*.zip'))
+    migrate(ws)
+    monkeypatch.setattr(package_module, 'ROOT', ws)
+    out = tmp_path / 'delivery.zip'
+    package_module.package(out)
+    dest = restore(out, tmp_path / 'restored-from-package')
+    assert (dest / 'run.py').is_file()
+    with connect(dest) as db:
+        assert db.execute('select count(*) from documents').fetchone()[0] == 67
+        assert db.execute('select count(*) from entities').fetchone()[0] == 195

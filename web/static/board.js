@@ -19,7 +19,7 @@ if(root){
  const current=()=>board.nodes.find(n=>n.id===selected);
  const byId=id=>board.nodes.find(n=>n.id===id);
  function normalizeBoard(raw){
-   const out={nodes:[],edges:[],scale_cm_per_px:10};
+   const out={schema:2,nodes:[],edges:[],scale_cm_per_px:10};
    if(!raw||typeof raw!=='object')return out;
    const s=Number(raw.scale_cm_per_px);if(s>=1&&s<=100)out.scale_cm_per_px=s;
    if(Array.isArray(raw.nodes))out.nodes=raw.nodes.filter(n=>n&&typeof n.id==='string').map(n=>{

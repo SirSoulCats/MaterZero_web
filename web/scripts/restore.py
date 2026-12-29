@@ -1,4 +1,11 @@
-"""Restore an application backup into a NEW project folder; never overwrite work."""
+"""Restore an application backup into a NEW project folder; never overwrite work.
+
+Принимает два формата: storage-backup (`/export/backup`, только данные) и
+package-ZIP от `scripts/package.py` (код + данные с префиксом `MaterZero_Studio/`).
+В package-режиме префикс срезается, кодовые записи пропускаются: код назначения
+берётся из текущего дерева CODE_ROOT, данные — из архива. Проверки путей,
+целостности БД и манифеста одинаковы для обоих форматов.
+"""
 import argparse
 import json
 import shutil
@@ -17,12 +24,23 @@ def restore(archive,destination):
     with zipfile.ZipFile(archive) as z, tempfile.TemporaryDirectory() as temp:
         infos=z.infolist()
         if len(infos)>25000 or sum(i.file_size for i in infos)>2*1024**3:raise ValueError('Архив превышает безопасный лимит восстановления (2 ГБ / 25000 файлов).')
+        prefix='MaterZero_Studio/'
+        package_mode=bool(infos) and all(i.filename.startswith(prefix) for i in infos if i.filename)
+        code_dirs={'studio','templates','static','scripts','tests'}
+        code_files={'run.py','README.md','requirements.txt','requirements-dev.txt','start_windows.bat','start_macos_linux.sh','.gitignore'}
+        def is_code_entry(p):
+            if not p.parts:return False
+            if p.parts[0] in code_dirs:return True
+            return len(p.parts)==1 and (p.parts[0] in code_files or __import__('re').fullmatch(r'MaterZero_GDD_v.+\.md',p.parts[0]) is not None)
         names=set()
         for info in infos:
-            name=info.filename;p=PurePosixPath(name)
+            name=info.filename[len(prefix):] if package_mode else info.filename
+            if not name:continue
+            p=PurePosixPath(name)
             if '\\' in name or p.is_absolute() or '..' in p.parts or stat.S_ISLNK(info.external_attr>>16):raise ValueError('Опасный путь в архиве.')
             if name in names:raise ValueError('Дублирующийся путь в архиве.')
             names.add(name)
+            if package_mode and is_code_entry(p):continue
             if name!='BACKUP.json' and name!='data/studio.sqlite' and name!='CHANGELOG.md' and (not p.parts or p.parts[0] not in ['content','originals','media','docs']):raise ValueError('Неожиданный файл в архиве: '+name)
             if info.is_dir():continue
             target=Path(temp).joinpath(*p.parts);target.parent.mkdir(parents=True,exist_ok=True)
@@ -44,7 +62,7 @@ def restore(archive,destination):
                 if c.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0]!='2':raise ValueError('Схема манифеста не совпадает с базой.')
                 for table in ['change_entries','gdd_versions']:
                     if not c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():raise ValueError('Отсутствует таблица журнала.')
-        shutil.copytree(CODE_ROOT,destination,ignore=shutil.ignore_patterns('.venv','__pycache__','.pytest_cache','node_modules','data','media','content','originals','docs','*.zip','screenshots'))
+        shutil.copytree(CODE_ROOT,destination,ignore=shutil.ignore_patterns('.venv','__pycache__','.pytest_cache','node_modules','data','media','content','originals','docs','exports','*.zip','screenshots'))
         for folder in ['data','media','content','originals','docs']:
             src=Path(temp)/folder
             if src.exists():shutil.copytree(src,destination/folder,dirs_exist_ok=True)

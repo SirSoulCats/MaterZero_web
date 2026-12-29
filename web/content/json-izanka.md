@@ -9,17 +9,10 @@
 - 0
 - 100
 
-- **decay_no_filter_per_min**: 10
-### window_no_filter_min
-
-- 10
-- 12
-
-- **decay_with_filter_per_min**: 5
-### window_with_filter_min
-
-- 20
-- 24
+- **decay_no_filter_per_min**: 10 × sanity_mult мира (решение автора 2026-12-29, Q5)
+- **window_no_filter_min**: выводится 100/decay (диапазон 10–12 отменён)
+- **decay_with_filter_per_min**: 5 × sanity_mult мира (×0.5, фильтр)
+- **window_with_filter_min**: выводится 100/decay (диапазон 20–24 отменён)
 
 - **rejection_at_0**: Выброс в Реальность (10-20м от Проходчика). НЕ эвакуация
 - **penalties**: Лут без якоря распадается. Искажение 120с. Слабость 90с
