@@ -2,6 +2,8 @@
 
 > Отдельный срез addition_v2.5.json. Не заменяет автоматически HTML. Имена ключей сохранены для трассировки.
 
+Матрица готовности: см. `aud-04` (дизайн/прототип/плейтест/производство).
+
 - **name**: MaterZero (MZ)
 - **genre**: PvE-only Tactical Co-op Horror Extraction
 ## platform
