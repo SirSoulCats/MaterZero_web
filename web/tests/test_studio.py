@@ -281,7 +281,7 @@ def test_planner_p0_layers_types_and_ue_export(env):
     r = c.post('/api/boards/' + loc, json={'revision': 0, 'board': board}, headers=headers)
     assert r.status_code == 200 and r.json['revision'] == 1
     saved = c.get('/api/boards/' + loc).json
-    assert saved['revision'] == 1 and saved['board']['scale_cm_per_px'] == 10
+    assert saved['revision'] == 1 and saved['board']['scale_cm_per_px'] == 10 and saved['board']['schema'] == 2
     types = {n['id']: n['type'] for n in saved['board']['nodes']}
     assert types['t1'] == 'threat' and types['x1'] == 'extraction'
     anchor = next(n for n in saved['board']['nodes'] if n['id'] == 'a1')

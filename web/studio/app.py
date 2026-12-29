@@ -362,7 +362,7 @@ def create_app(root=None,testing=False):
             if requires not in BOARD_REQUIRES:raise ValueError('Неизвестное требование связи.')
             if kind=='conditional' and requires=='none':raise ValueError('Для условной связи укажите требование: ключ, ЗЕНИТ или фильтр.')
             normalized_edges.append({'from':edge['from'],'to':edge['to'],'kind':kind,'requires':requires if kind=='conditional' else 'none'})
-        return {'nodes':normalized_nodes,'edges':normalized_edges,'scale_cm_per_px':scale}
+        return {'schema':2,'nodes':normalized_nodes,'edges':normalized_edges,'scale_cm_per_px':scale}
     @app.get('/api/boards/<id>')
     def board_get(id):
         e=get_entity(id)
