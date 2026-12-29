@@ -11,7 +11,7 @@ Frontend: **Modern Web Guidance 1.0**, zero-dependency (без CDN, веб-шр�
 
 ## 2. Структура каталога
 
-- `web/content/*.md` — 74 документа GDD 0.7.2 (**канон**, не трогать без Level 2).
+- `web/content/*.md` — 74 документа GDD 0.8.0 (**канон**, не трогать без Level 2).
 - `web/templates/` — Jinja-шаблоны (`base.html` и др.).
 - `web/static/` — CSS/JS (`studio.css`, `journal.css`, `board.js`).
 - `web/docs/` — регламенты, ТЗ, черновики (`WORKING_AGREEMENT.md`, `AUDIT.md`, `PLAN_2D_PLANNER.md`, `OPEN_QUESTIONS_DRAFT.md`).

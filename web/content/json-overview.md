@@ -9,13 +9,15 @@
 - PC (Windows)
 - Steam Deck
 
-- **engine_mvp**: Unity 6 / Godot 4.4
-- **engine_post**: UE5 (при расширении)
+- **engine**: Unreal Engine 5.9 (MVP и полная игра; решение автора 2026-12-28, D-UE59)
+- **engine_legacy**: Unity 6 / Godot 4.4 (legacy 2.5, не план)
 - **setting**: Альтернативный СССР, 1962–1973 + нелинейное 'после'
 - **tone**: Холодный брутализм, индустриальная безысходность, чёрный юмор
 - **audience**: 18+, фанаты Tarkov, GTFO, Stalker, Darkwood, Returnal
 - **players_mvp**: 2
 - **players_post**: 4
+- **mvp_scope**: Пролог + Акт 1А (Прометей) + Изнанка (pocket) + Город (базовый), кооп 2
+- **roadmap**: VS → MVP (Акт 1А) → Early Access (Акт 1Б: Химзавод, Мёртвый лес; Акт 2) → Full Release (Акт 3, Заря-7)
 ## pillars
 
 - Рейдовый коммит: без эвакуации результат не фиксируется

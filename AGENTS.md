@@ -10,7 +10,7 @@ MATERZERO — тактический кооперативный хоррор-э�
 ## 2. Карта репозитория
 
 - `web/` — MATERZERO Studio: Flask + SQLite + Markdown, живой GDD.
-  - `web/content/*.md` — 74 документа GDD 0.7.2 (канон).
+  - `web/content/*.md` — 74 документа GDD 0.8.0 (канон).
   - `web/templates/`, `web/static/` — вёрстка и стили (Jinja, MWG 1.0).
   - `web/docs/` — регламенты, ТЗ, черновики.
 - `3D_blocking/` — Spatial Lab 02 (заморожен, не трогать).
