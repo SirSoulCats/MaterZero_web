@@ -9,7 +9,7 @@
 - 0
 - 100
 
-- **decay_no_filter_per_min**: 10 × sanity_mult мира (решение автора 2026-12-28, Q5)
+- **decay_no_filter_per_min**: 10 × sanity_mult мира (решение автора 2026-12-29, Q5)
 - **window_no_filter_min**: выводится 100/decay (диапазон 10–12 отменён)
 - **decay_with_filter_per_min**: 5 × sanity_mult мира (×0.5, фильтр)
 - **window_with_filter_min**: выводится 100/decay (диапазон 20–24 отменён)
