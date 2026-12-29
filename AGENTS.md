@@ -70,6 +70,7 @@ python scripts/package.py                    # пакет + backup (ZIP)
 5. `web/docs/WORKING_AGREEMENT.md` — регламент.
 6. `web/docs/AUDIT.md` §8 — известные противоречия.
 7. `web/docs/PLAN_2D_PLANNER.md` + `web/docs/OPEN_QUESTIONS_DRAFT.md` — подготовка к агенту.
+8. `docs/QC_CHECKLIST.md` — контроль качества (обязательный блок, применять в каждой поставке §11).
 
 ## 7. Не обещать
 
