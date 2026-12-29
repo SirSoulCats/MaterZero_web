@@ -304,3 +304,19 @@ def test_planner_p0_layers_types_and_ue_export(env):
     assert 'l1' in pcg and 'e1' not in pcg
     wp = json.loads((outdir / 'wp_grid.json').read_text())
     assert wp['cell_size_m'] == 64 and wp['cells']
+
+
+def test_restore_accepts_package_zip(tmp_path, monkeypatch):
+    """restore.py принимает package-ZIP: префикс срезается, код пропускается, данные восстанавливаются."""
+    from scripts import package as package_module
+    ws = tmp_path / 'clone'
+    shutil.copytree(ROOT, ws, ignore=shutil.ignore_patterns('.venv', '__pycache__', '.pytest_cache', 'data', 'media', 'exports', '*.zip'))
+    migrate(ws)
+    monkeypatch.setattr(package_module, 'ROOT', ws)
+    out = tmp_path / 'delivery.zip'
+    package_module.package(out)
+    dest = restore(out, tmp_path / 'restored-from-package')
+    assert (dest / 'run.py').is_file()
+    with connect(dest) as db:
+        assert db.execute('select count(*) from documents').fetchone()[0] == 67
+        assert db.execute('select count(*) from entities').fetchone()[0] == 195
